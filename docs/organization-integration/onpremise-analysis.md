@@ -84,6 +84,7 @@ Using Shared Variables in Pipelines
   It's easier to either store all shared variables at a higher level in your CI/CD project hierarchy or use a template for them and include it in your pipeline.  
   **Important:** Even when using templates, **do not put secrets in plain text**. Store sensitive values as project-level variables so they remain masked.  
   Only the `SYSTEM` variable needs to be defined in the project pipeline itself.
+  Each [platform page](#platform-specific-setup) describes where to store shared variables on that platform, and how to share the pipeline with other teams, such as with a [GitLab CI/CD component](onpremise-analysis-gitlab.md#sharing-the-pipeline-with-other-teams).
 
 Example: Using a GitLab CI/CD template to store shared environment variables:
 {% raw %}
@@ -122,7 +123,7 @@ Notes:
   Ensure that the version matches the version used for the Sigrid web application you have deployed in Kubernetes.
 - `SIGRID_SOURCES_REGISTRATION_ID`: the ID of the OAuth client registration provided in `values.yaml` of Sigrid's Helm chart.
 - `CICD_COMMENT_TOKEN`: Token used to post Sigrid feedback as a merge/pull request comment on your CI/CD platform.
-  GitLab: personal access token with `api` scope. GitHub: personal access token with `pull-requests: write` permission.
+  GitLab: access token with `api` scope. GitHub: fine-grained token with *Issues* and *Pull requests* write permission, or a classic token with `repo` scope.
   Not needed for Azure DevOps, which uses the built-in pipeline token. See [PR comment feedback](#platform-specific-setup) below.
 
 #### Using Custom Certificates in Your Pipeline
