@@ -49,7 +49,7 @@ If your deployment is entirely air-gapped or you just want to use your own inter
    - public.ecr.aws/docker/library/redis:7.2.7-alpine
    - public.ecr.aws/docker/library/haproxy:3.0.8-alpine
    - public.ecr.aws/aws-cli/aws-cli:2.42.2 (required only when using the ECR pull secret refresher)
-2. Tag the downloaded containers with their tag from AWS ECR registry (e.g. 1.0.20260309).
+2. Tag the downloaded containers with their tag from AWS ECR registry (e.g. 1.0.20261120).
 3. Re-tag and push the containers to your internal image registry.
 
 #### Situation 2: Pulling images directly from SIG's AWS ECR Registry
@@ -126,7 +126,7 @@ Your copy of example-values.yaml however is enough to get a complete Sigrid depl
 #### global:
 {% raw %}
 ```yaml
-  imageTag: "1.0.20260309"
+  imageTag: "1.0.20261120"
 ```
 {% endraw %}
 Provide the tag of the containers you want to use.
