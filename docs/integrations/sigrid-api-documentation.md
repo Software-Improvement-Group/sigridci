@@ -1390,6 +1390,24 @@ To create a system group, use the following request body. The `description` is o
 }
 ```
 
+To update a subgroup with `PATCH`, send the `displayName`, the `description` or both. At least one of them is required, and the `displayName` cannot be blank:
+
+```shell
+$ curl 'https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}' -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer {SIGRID_PERSONAL_TOKEN}' \
+  -d '{ "displayName": "Division A", "description": "All systems of division A" }'
+```
+
+To move a system group below another parent, send the `parentId` of the new parent to `PUT .../parent`:
+
+```shell
+$ curl 'https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}/parent' -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer {SIGRID_PERSONAL_TOKEN}' \
+  -d '{ "parentId": "9b2c0e0a-1c1d-4f6e-8a55-0d3f2a9d6b11" }'
+```
+
 To grant roles, send a non-empty list to `users:batch-create` or `user-groups:batch-create`:
 
 ```shell
