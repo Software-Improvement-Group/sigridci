@@ -1294,9 +1294,9 @@ The response format upon successful request of a single system group looks like 
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "name": "string",
-  "displayName": "string",
-  "description": "string",
+  "name": "division-a",
+  "displayName": "Division A",
+  "description": "All systems of division A",
   "type": "SUBGROUP",
   "parentId": "9b2c0e0a-1c1d-4f6e-8a55-0d3f2a9d6b11",
   "users": [
@@ -1318,16 +1318,59 @@ The response format upon successful request of a single system group looks like 
 - The `name` field is the technical name, which is the same name as used elsewhere in the API. The `displayName` is the name that is shown in Sigrid.
 - The `users` and `userGroups` fields contain the roles that are granted _directly_ on this system group. This does not include permissions inherited from a parent system group.
 
-`GET .../system-groups` returns the system groups wrapped in an object, where each element has the format shown above:
+#### Response bodies per endpoint
+
+| Endpoint                                                  | Status | Response body                                                  |
+|-----------------------------------------------------------|--------|----------------------------------------------------------------|
+| `GET .../system-groups`                                   | `200`  | Object with a `systemGroups` list                              |
+| `GET .../system-groups/{systemgroupId}`                   | `200`  | The system group                                               |
+| `POST .../system-groups`                                  | `201`  | The created system group, plus a `Location` header             |
+| `PATCH .../system-groups/{systemgroupId}`                 | `200`  | The updated system group                                       |
+
+Every "system group" in the table has the format of the single system group shown above. `GET .../system-groups` wraps these in an object. The portfolio (root) group has `type` `PORTFOLIO` and a `null` `parentId`, and a system has `type` `SYSTEM`:
 
 ```json
 {
-  "systemGroups": [ ]
+  "systemGroups": [
+    {
+      "id": "1c5e8a52-6f0b-4d0e-9a3e-2b7f4c1d9e01",
+      "name": "my-portfolio",
+      "displayName": "my-portfolio",
+      "description": "",
+      "type": "PORTFOLIO",
+      "parentId": null,
+      "users": [],
+      "userGroups": []
+    },
+    {
+      "id": "9b2c0e0a-1c1d-4f6e-8a55-0d3f2a9d6b11",
+      "name": "division-a",
+      "displayName": "Division A",
+      "description": "All systems of division A",
+      "type": "SUBGROUP",
+      "parentId": "1c5e8a52-6f0b-4d0e-9a3e-2b7f4c1d9e01",
+      "users": [
+        { "id": "d987c69d-464f-4276-bea8-5780cc782b97", "role": "OWNER" }
+      ],
+      "userGroups": []
+    },
+    {
+      "id": "7e4d2b90-3a15-4c8e-b6f2-5d1a0c9e8f33",
+      "name": "system-a",
+      "displayName": "system-a",
+      "description": "",
+      "type": "SYSTEM",
+      "parentId": "9b2c0e0a-1c1d-4f6e-8a55-0d3f2a9d6b11",
+      "users": [],
+      "userGroups": [
+        { "id": "f4a702ac-b998-44e1-a271-840a3f75e6d2", "role": "VIEWER" }
+      ]
+    }
+  ]
 }
 ```
 
-`POST` returns `201` with the created system group and a `Location` header, and `PATCH` returns `200` with the updated system group. 
-`PUT .../parent`, `DELETE` and the four `batch-create` / `batch-delete` endpoints return `204` without a response body.
+`POST` returns `201` with the created system group, which has the same format as shown above, and a `Location` header pointing to the new system group. A newly created subgroup has empty `users` and `userGroups` lists. `PATCH` returns `200` with the updated system group.
 
 The following rules apply, and violating them results in a `400` response:
 
