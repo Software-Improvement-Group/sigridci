@@ -24,7 +24,7 @@ See [roles and access](system-groups-access.md) for the full description.
 
 ## How to utilize system group access
 
-1. **Design your hierarchy.** Decide how you want to group your systems, for example by division and team. Remember: up to 6 levels, and group and system names must all be unique across the portfolio.
+1. **Design your hierarchy.** Decide how you want to group your systems, for example by division and team, or by functional area. Remember: up to 6 levels, and group and system names must all be unique across the portfolio.
 2. **Decide who needs which role** on which group. Roles cascade down and cannot be lowered further down, so assign them as high in the hierarchy as is appropriate.
 3. **Check your automation.** Personal tokens follow the access of their user, so check which of your pipelines and scripts rely on them. Consider [group-level tokens](authentication-tokens-group.md)\* for automation that should not depend on one person.
 4. **Check your API usage.** Scripts that use the user management API endpoints no longer work. See the [Sigrid API documentation](../integrations/sigrid-api-documentation.md).

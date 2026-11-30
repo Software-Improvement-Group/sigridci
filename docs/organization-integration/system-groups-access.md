@@ -93,6 +93,14 @@ Example: Sam gets Contributor on *Retail* and Owner on *Online shop*.
 
 You can receive access to the same system through several routes, for example directly, through one or more user groups, or through a parent group. **The highest access wins.** Access is never reduced by another route.
 
+## Where to grant access
+
+Grant access as high up in the hierarchy as makes sense, and let inheritance do the rest. Some examples:
+
+- **A team needs access to all of its systems:** Create a system group for the team, put the team's systems in it, and give the team's user group a role on that group. When a system is added to the group later, the team can see it without any further changes.
+- **A user needs access to one system:** Grant that user a role on the system itself. This is also how you change the access of a single user.
+- **A user needs to manage access for part of the portfolio:** Make that user Owner of the system group for that part of the portfolio.
+
 ## User groups
 
 A user group is a simple collection of users. A user group has no system access of its own. The same result can be achieved by giving a user group a role in a system group, via **Structure and access**. Every member of the user group then has that role on that group (and, through inheritance, below it).
