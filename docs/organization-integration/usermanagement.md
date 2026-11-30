@@ -1,7 +1,3 @@
----
-stickyBanner: 'Access management in Sigrid changed with the release of System groups on <strong>30 November 2026</strong>.<br />See <a href="/organization-integration/system-groups-migration.html">Migrating to system groups</a> for what changed.'
----
-
 User management in Sigrid
 ===========================================
 
@@ -9,8 +5,8 @@ This documentation covers cloud-based Sigrid. On-premise Sigrid requires integra
 {: .attention }
 
 When managing user access to Sigrid we need to consider both Authentication (verifying identity) and Authorization (the permissions of that identity). 
-- Authentication is performed when users are logging in. This step makes a comparison with what is known about a user e.g. (whether it exists, whether it is active). After Authentication is successful, 
-- Authorization determines what that user can see and do.
+- Authentication is performed when users log in. This step compares the user with what is known about them, for example whether the user exists and whether the user is active.
+- Authorization takes place after authentication is successful. It determines what that user can see and do.
 
 Sigrid offers two ways of managing Authentication and one type of Authorization. 
 
@@ -43,7 +39,7 @@ When Sigrid is linked to your organization's SSO Identity Provider, the user pro
 Sigrid supports both SAML or OpenID Connect protocols via a service-provider initiated authentication flow.
 
 ### Notes
-- With the service-provider initiated authentication flow, users first navigate to `https://<customer>.sigrid-says.com`. They get redirected to their organization's Identity Provider, login there, and then get redirected back to Sigrid.
+- With the service-provider initiated authentication flow, users first navigate to `https://<customer>.sigrid-says.com`. They get redirected to their organization's Identity Provider, log in there, and then get redirected back to Sigrid.
 - SSO improves the ease of use for your colleagues because there is no Sigrid password to remember. 
 - SSO improves security because users are created and deleted centrally in your organization.
 - Sigrid follows the password policy of your organization.
@@ -68,7 +64,7 @@ Attributes & Claims:
 | user last name | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name` |
 | user first name | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/given_name` |
 
-_Note: if your IdP requires to set an unique user identifier, please choose emailaddress_
+_Note: if your IdP requires you to set a unique user identifier, please choose emailaddress_
 
 Other Settings:
 - Signature Algorithm: RSA_SHA256
@@ -104,7 +100,7 @@ Other Settings:
 Assign groups of users to your Authentication app.
 
 ### Info to provide to SIG
-Please send an email to [SIG's support department](mailto:support@softwareimprovementgroup.com) with one of the following url's and if known to you, the relevant Sigrid name.
+Please send an email to [SIG's support department](mailto:support@softwareimprovementgroup.com) with one of the following URLs and, if known to you, the relevant Sigrid name.
 
 ##### SAML Configuration
 The `App federation MetadataURL` of your authentication app.
@@ -145,130 +141,63 @@ SIG will set up Single Sign-On (SSO) for you, providing you with a unique, custo
 https://customername.sigrid-says.com
 
 # Authorization in Sigrid
-While Sigrid requires minimal administration to gather insights in your software's quality, there are a number of tasks that must be performed to ensure your organization gets the most out of their Sigrid experience. Most important of which is the management of other user's access to system details, findings and source code within Sigrid. The following section describes the functions in place to provide this control to users.
+While Sigrid requires minimal administration to gather insights in your software's quality, there are a number of tasks that must be performed to ensure your organization gets the most out of its Sigrid experience. The most important of these is the management of other users' access to system details, findings and source code within Sigrid. The following section describes the functions in place to provide this control.
 
 ### Types of users
 Sigrid has two types of users:
-- **Normal users:** Can see the systems they have been granted a role on, and can do what that role allows. See [system groups](#system-groups) for the roles.
-- **Administrators:** Power users that can manage all users and authorization groups in the portfolio, have access to all systems, and can set portfolio-wide objectives that affect all systems.
+- **Normal users:** Can see the systems they have been granted a role on through a system group, and can do what that role allows. See [system groups](#system-groups) for the roles.
+- **Administrators:** Power users that can manage all users, user groups and system groups in the portfolio, have access to all systems, and can set portfolio-wide objectives that affect all systems.
 
-Often organizations require a degree of control to prevent improper disclosure of sensitive information between users and teams. Sigrid does this by giving normal users access only to the systems they have been granted a role on. Because administrators can see every system, finding and source code in the portfolio, we recommend keeping the number of administrators small, and using the owner role of a [system group](#system-groups) to delegate the management of a part of the portfolio.
+Often organizations require a degree of control to prevent improper disclosure of sensitive information between users and teams. Sigrid does this by giving normal users access only to the systems they have been granted a role on. Because administrators can see every system, finding and piece of source code in the portfolio, we recommend keeping the number of administrators small, and using the owner role of a [system group](#system-groups) to delegate the management of a part of the portfolio.
 
 Tasks unique to administrators beyond user management include:
 - [Setting and using Sigrid Objectives](../capabilities/objectives.md)
 - [Adding business context to a system using metadata](metadata.md)
+- [Setting up system groups](system-groups.md) for the whole portfolio (owners can manage the system groups they own)
 
 ### Authorized Actions based on User Type
 
-For a full breakdown of what each type of user can do, see the following table. *Note:* These actions refer to both manual actions within the Sigrid web interface as well as actions allowed [via the Sigrid API](../integrations/sigrid-api-documentation.md#managing-individual-user-permissions). The viewer, contributor and owner columns show the role a normal user has on a system. 
-
-| Action                                       | Viewer | Contributor | Owner | Administrator |
-|:---------------------------------------------|:------:|:-----------:|:-----:|:-------------:|
-| **Portfolio Overview**                       |        |             |       |               |
-| View Dashboard                               |   ✅   |     ✅      |  ✅   |     ✅✅      |
-| View Systems                                 |   ✅   |     ✅      |  ✅   |     ✅✅      |
-| **Capability Specific Overviews**            |        |             |       |               |
-| View Dashboards                              |   ✅   |     ✅      |  ✅   |     ✅✅      |
-| View Ratings                                 |   ✅   |     ✅      |  ✅   |     ✅✅      |
-| Favorite Systems                             |   ✅   |     ✅      |  ✅   |     ✅✅      |
-| **Findings and Refactoring Candidates**      |        |             |       |               |
-| View Findings                                |   ✅   |     ✅      |  ✅   |     ✅✅      |
-| View Finding Audit Trails                    |   ✅   |     ✅      |  ✅   |     ✅✅      |
-| Edit Findings                                |        |     ✅      |  ✅   |     ✅✅      |
-| Create Manual Findings                       |        |     ✅      |  ✅   |     ✅✅      |
-| **Source Code**                              |        |             |       |               |
-| View Source Code                             |   ✅   |     ✅      |  ✅   |     ✅✅      |
-| **Meta-data**                                |        |             |       |               |
-| View metadata                                |   ✅   |     ✅      |  ✅   |     ✅✅      |
-| Configure metadata                           |        |             |  ✅   |     ✅✅      |
-| **Objectives**                               |        |             |       |               |
-| View objectives                              |   ✅   |     ✅      |  ✅   |     ✅✅      |
-| Configure system-level objectives            |        |             |  ✅   |     ✅✅      |
-| Configure portfolio-level objectives         |        |             |       |     ✅✅      |
-| **User Management**                          |        |             |       |               |
-| View Users                                   |   ✅   |     ✅      |  ✅   |     ✅✅      |
-| Grant and revoke access on a system group    |        |             |  ✅   |     ✅✅      |
-| Create / Delete Users                        |        |             |       |     ✅✅      |
-| Edit User Details (other than self)          |        |             |       |     ✅✅      |
-| View User Status Details                     |        |             |       |     ✅✅      |
-| Edit User Role                               |        |             |       |     ✅✅      |
-| Reset User Password / MFA                    |        |             |       |     ✅✅      |
-| Create / Delete Authorization Groups         |        |             |       |     ✅✅      |
-| Edit Authorization Group Members and Details |        |             |       |     ✅✅      |
-
-✅ **Limited Scope:** User is only able to perform this action on the system groups and systems they have been granted the role on, and on everything below those system groups  
-✅✅ **Global Scope**: User is able to perform this action across any system in the portfolio
+For a full breakdown of what each role can do, see [roles and access](system-groups-access.md#authorized-actions-by-role). *Note:* These actions refer to both manual actions within the Sigrid web interface as well as actions allowed [via the Sigrid API](../integrations/sigrid-api-documentation.md#managing-user-permissions).
 
 ### System groups
 
-System groups are how you decide who can see which systems. Your systems are organized in a tree, and every node in that tree is a system group. If you give someone access to a system group, they get access to everything below it.
+System groups organize the systems in your portfolio into a hierarchy, for example following your organization, your system landscape, or any other structure. Access is connected to this hierarchy. Users (or [user groups](#user-groups)) are granted a role on a system group, which is Owner, Contributor or Viewer. A role on a system group applies to everything below it.
 
-Every system group has a type:
+You manage system groups and grant access in **Portfolio settings > Structure and access**. See [system groups](system-groups.md) for how system groups work and how to manage them, and [roles and access](system-groups-access.md) for the roles, inheritance and where to grant access. You can also manage system groups through the Sigrid API. For the API, see [managing system group permissions](../integrations/sigrid-api-documentation.md#managing-system-group-permissions).
 
-- **Portfolio:** The top of the tree, contains both systems and system groups.
-- **Subgroup:** A system group that you create yourself to organize your systems, for example per division, department or team. A subgroup can contain other subgroups and systems.
-- **System:** The system group that represents one of your systems. Every system in your portfolio has one. Systems are at the bottom of the tree, so they cannot contain other system (groups).
-
-You give access by granting a user (or an [authorization group](#authorization-groups)) a role on a system group. There are three roles:
-
-- **Owner:** Can do what a contributor can, and can also manage the system group itself: create and move subgroups, and decide who has access. For a system, this includes administrative tasks such as [configuring metadata](metadata.md). 
-- **Contributor:** Can do what a viewer can, and can also edit findings.
-- **Viewer:** Can look at the system, but cannot edit findings.
-
-Roles flow downwards. If you make someone a viewer of a subgroup, they are a viewer of every system in it, including systems that are added later. You do not have to grant access again for every new system.
-
-A few things that are good to know:
-
-- You can combine roles at different levels, for example viewer on a whole department and owner on one team below it. Granting a role that is lower than what someone already inherits is rejected, because it would not change anything.
-- Administrators, SIG employees and partner users can already access everything, so you cannot (and do not need to) grant them a role.
-- There is no maintainer role. If you want someone to manage access for part of the portfolio, make them the owner of a subgroup.
-- You cannot edit or delete the portfolio group or the system groups that represent a system. The technical name of a subgroup cannot be changed after it has been created.
-
-#### Which one should I use?
-
-Grant access as high up in the tree as makes sense, and let inheritance do the rest:
-
-- **A team needs access to all of its systems:** Create a subgroup for the team, put the team's systems in it, and give the team's authorization group a role on the subgroup. When you add a system to the subgroup later, the team can see it without any further changes.
-- **One person needs access to one system:** Grant that person a role on the system's own system group. This is also how you change the access of a single person.
-- **Someone needs to manage access for part of the portfolio:** Make them the owner of a subgroup.
-
-You can manage system groups in Sigrid and through the Sigrid API. For the API, see [managing system group permissions](../integrations/sigrid-api-documentation.md#managing-system-group-permissions).
-
-### Authorization groups
-Authorization groups let administrators manage access for a number of users at once. You put users in an authorization group, and then grant a role on a [system group](#system-groups) to the group as a whole. All members of the group get that role.
+### User groups
+A user group is a collection of users, for example a team or a department. Users are grouped together so that access can be set for them as a group: you grant the user group a role on a [system group](#system-groups), and all members of the user group get that role.
 
 #### Creating groups in User Management
 
-You can find the user group table on the User Management page by switching to the "Groups" tab above the User Permissions table.
+You can find the user group table on the User Management page by switching to the "User Groups" tab above the User Permissions table.
 
-<img src="../images/um-user-group-table.png" alt="Groups tab on the User Management page, showing a table of user groups with name, description, number of users and systems, and an Add user group button" width="600" />
+<img src="../images/um-user-group-table.png" alt="User Groups tab on the User Management page, showing a table of user groups with name, description and number of users, and an Add user group button" width="600" />
 
-Creating a new user group is simple. From the "Groups" tab, click the "Add user group" button and this will trigger a new dialog to appear.
+Creating a new user group is simple. From the "User Groups" tab, click the "Add user group" button, and a dialog appears.
 
-From here you can input a descriptive name for the new authorization group as well as a description of the responsibility of this group.
+From here you can input a descriptive name for the new user group as well as a description of the responsibility of this group.
 
 <img src="../images/um-group-details-dialog.png" alt="User group dialog with the Details section open, showing the name and description fields and the Discard and Save buttons" width="600" />
 
-Upon saving of the group details, the authorization group is created. At this state the group will have no users or access to any systems, but the group entity does exist and will populate the User Groups table.
+After you save the group details, the user group is created. At this stage the group has no users and no access to any systems, but the group does exist and appears in the User Groups table.
 
-<img src="../images/um-group-created.png" alt="User groups table including the newly created group with 0 users and no systems, with edit and delete icons on each row" width="600" />
+At this point the user is free to delete the group (by clicking the red "X" icon to the right of the entry in the table) or edit the group (by clicking the pencil icon to the right of the entry in the table).
 
-At this point the user is free to delete the group (done via clicking the red "X" icon to the right of the entry in the table) edit the group (via clicking on the pencil icon to the right of the entry in the table).
-
-Switching to the Members section in the edit group dialog, the user can freely allocate group membership to other users within the portfolio. Important to note is that users will only be added to the group when clicking "save", closing the dialog without saving will result in users not being added to the group.
+Switching to the Members section in the edit group dialog, the user can freely allocate group membership to other users within the portfolio. Important to note is that users are only added to the group when clicking "Save"; closing the dialog without saving results in no users being added to the group.
 
 <img src="../images/um-groups-adding-users.png" alt="User group dialog with the Members section open, showing a list of users on the left and the users added to the group on the right" width="600" />
 
-The authorization group does not give access to any system yet. For that, grant the group a role on a [system group](#system-groups).
+The user group does not give access to any system yet. For that, grant the group a role on a [system group](#system-groups).
 
-Some key things to keep in mind when assigning access via authorization groups:
+Some key things to keep in mind when assigning access via user groups:
 - A role that a user gets through a group is in addition to any role the user has directly. It does not overwrite it.
 - Users can be part of multiple groups. A user gets the highest role of everything that applies to them, so overlapping access never causes a problem.
 - Access that comes from a group cannot be revoked for a single member. To remove it, either remove the user from the group, or revoke the role of the group.
 
 ### User Management via Sigrid API
 
-Apart from the web-based user interface of Sigrid, users and authorization groups can be managed via several endpoints available in the Sigrid API. Please see [how to manage user permission](../integrations/sigrid-api-documentation.md#managing-individual-user-permissions) via API for more information. Access to systems is granted through [system groups](#system-groups); see [managing system group permissions](../integrations/sigrid-api-documentation.md#managing-system-group-permissions).
+Apart from the web-based user interface of Sigrid, users and user groups can be managed via several endpoints available in the Sigrid API. Please see [how to manage user permissions via the API](../integrations/sigrid-api-documentation.md#managing-user-permissions) for more information. Access to systems is granted through [system groups](#system-groups); see [managing system group permissions](../integrations/sigrid-api-documentation.md#managing-system-group-permissions).
 
 ### Passwords
 The administrator can help users by resending a forgotten password or the initial temporary password.

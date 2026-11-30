@@ -1142,7 +1142,7 @@ Administrators can use the following end point to remove users from a portfolio,
 
     DELETE https://sigrid-says.com/rest/auth/api/user-management/{customer}/users/{userId}
 
-### Managing individual user permissions
+### Managing user permissions
 
 A number of endpoints are available that make managing existing users within the portfolio easier:
 
