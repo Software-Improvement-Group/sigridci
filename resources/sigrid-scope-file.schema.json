@@ -230,8 +230,18 @@
       },
       "required": ["role"],
       "anyOf": [
-        {"required": ["include"]},
-        {"required": ["exclude"]}
+        {
+          "properties": {
+            "include": true
+          },
+          "required": ["include"]
+        },
+        {
+          "properties": {
+            "exclude": true
+          },
+          "required": ["exclude"]
+        }
       ],
       "additionalProperties": false
     },
