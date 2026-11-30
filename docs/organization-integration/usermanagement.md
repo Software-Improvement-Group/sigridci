@@ -1,3 +1,7 @@
+---
+stickyBanner: 'Access management in Sigrid will change with the release of System groups, planned for <strong>30 November 2026</strong>.<br />See <a href="/organization-integration/system-groups-migration.html">Migrating to system groups</a> for what changes and how to prepare.'
+---
+
 User management in Sigrid
 ===========================================
 
