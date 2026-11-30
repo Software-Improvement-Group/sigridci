@@ -1,8 +1,5 @@
 # System groups
 
-**Upcoming:** access management in Sigrid will move to system groups on **30 November 2026**. See [Migrating to system groups](system-groups-migration.md) for what changes for existing users and how to prepare.
-{: .attention }
-
 <img src="../images/system-groups-structure-and-access.png" width="520" class="floatRight" />
 
 System groups make it possible to organize the systems in a Sigrid portfolio into a hierarchy, one that reflects the organizational structure or any other hierarchy of choice, for example divisions, departments and teams. Every system is part of a group, and groups can contain other groups. System groups offer a new step in navigating and reviewing the software portfolio, as well as a better and easier way to manage access to systems in Sigrid.
@@ -15,7 +12,7 @@ The hierarchy that system groups provide is also the foundation for further capa
 
 - **Group-based access:** When a system is added to a group, everyone with access to that group automatically gets access to the system. This enables easier and more consistent access management, at lower effort.
 - **Nested structure.** Groups can contain other groups, so you can mirror your organization (for example division > department > team). Access cascades down the hierarchy.
-- **Group-level tokens.** Tokens can now be attached to a group instead of a person, so your automations keep working without a dependency on personal tokens. See [group-level tokens](authentication-tokens-group.md).
+- **Group-level tokens.** Tokens can be attached to a group instead of a person, so your automations keep working without a dependency on personal tokens. Available from 2 January 2027. See [group-level tokens](authentication-tokens-group.md).
 
 If you are already using Sigrid, see [migrating to system groups](system-groups-migration.md) to learn what changes for your existing users and roles.
 
@@ -95,6 +92,6 @@ Deleting a system group removes the access that came with it. An Owner who delet
 
 ## Managing system groups via the API
 
-Because the way permissions are managed changes fundamentally with system groups, the user management API endpoints need to be redeveloped. The endpoints for managing system groups will be released together with system groups. The adjusted user management endpoints will be released soon after, by 7 December 2026.
+Because the way permissions are managed changes fundamentally with system groups, the user management API endpoints have been redeveloped. The adjusted user management endpoints, and the endpoints for managing system groups, are available with the release of system groups.
 
-Documentation for these endpoints will be available as soon as they have been released. For general information about the API, see the [Sigrid API documentation](../integrations/sigrid-api-documentation.md).
+For information about the API, see the [Sigrid API documentation](../integrations/sigrid-api-documentation.md).
