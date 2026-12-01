@@ -71,7 +71,7 @@ It checks at most about five top-level directories per run, starting with the on
 
 Hands your question to the `architecture-explorer` agent and relays its answer. With no question, it gives an overview of the codebase structure.
 
-The `architecture-explorer` agent combines Sigrid's measured dependency graph with reading files. It uses the graph for structural questions, such as which directories depend on which or what calls into a module, and it reads the files for what a directory is responsible for or where a symbol is used. The graph describes the baseline branch as Sigrid last analyzed it, so local changes are not in it. Calls Sigrid could not resolve to one definition, such as dynamic dispatch or dependency injection, are missing from it as well, and a missing edge means unmeasured rather than independent.
+The `architecture-explorer` agent combines Sigrid's measured dependency graph with reading files. It uses the graph for structural questions, such as which directories depend on which, what calls into a module, or which dependencies break your architecture rules or form a cycle, and it reads the files for what a directory is responsible for or where a symbol is used. The graph describes the baseline branch as Sigrid last analyzed it, so local changes are not in it. Calls Sigrid could not resolve to one definition, such as dynamic dispatch or dependency injection, are missing from it as well, and a missing edge means unmeasured rather than independent.
 
 The agent also starts on its own when you ask a structural question in plain words, such as "where is this used" or "what does this directory depend on". The **Nudge to use architecture-explorer** [plugin option](configuration.md#plugin-options) makes that more likely.
 
