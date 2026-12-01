@@ -15,7 +15,7 @@ Sigrid Axis consists of the Sigrid Axis MCP server and a set of skills. Both fol
 
 ## Install the Claude Code plugin
 
-In Claude Code, one plugin installs the MCP server, the skills, and a hook that reminds the agent to run the Guardrails check. Run these commands:
+In Claude Code, one plugin installs the MCP server, the skills, and a hook that reminds the agent to run the Guardrails check. It works in the terminal, not yet in the Claude Desktop app or its Code tab. Run these commands:
 
 {% include axis/plugin-install.md setup=true %}
 
