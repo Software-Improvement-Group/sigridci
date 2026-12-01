@@ -73,7 +73,7 @@
 - [Code Explorer](https://docs.sigrid-says.com/capabilities/system-code-explorer.html)
 - [Generated offline reports](https://docs.sigrid-says.com/capabilities/generated-reports.html)
 
-## Sigrid Axis Dashboard
+## Sigrid Axis: Dashboards
 
 - [Introduction](https://docs.sigrid-says.com/axis-dashboard/)
 - [The tabs of Axis Dashboard](https://docs.sigrid-says.com/axis-dashboard/overview.html)
@@ -84,7 +84,7 @@
 - [The Output Quality tab](https://docs.sigrid-says.com/axis-dashboard/output-quality.html)
 - [Axis Dashboard definitions](https://docs.sigrid-says.com/axis-dashboard/definitions.html)
 
-## Sigrid Axis
+## Sigrid Axis: Agent Integrations
 
 - [Overview](https://docs.sigrid-says.com/axis/)
 - [Installation](https://docs.sigrid-says.com/axis/installation.html)

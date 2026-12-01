@@ -5,7 +5,7 @@ This extension lets you view and manage findings in [Visual Studio Code](https:/
 
 SIG offers two types of IDE integration:
 
-**[Sigrid Axis](../axis/README.md) is the integration for AI coding assistants.** It lets your AI
+**[Sigrid Axis: Agent Integrations](../axis/README.md) is the integration for AI coding assistants.** It lets your AI
 coding assistant find quality issues in your code and fix them. It also gives an immediate feedback loop where 
 you receive quality feedback as you're working on the code.
 

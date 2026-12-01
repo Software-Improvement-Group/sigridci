@@ -4,7 +4,7 @@ The JetBrains plugin is another Sigrid IDE extension, alongside the [Sigrid exte
 
 The plugin is available on the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/32479-sigrid).
 
-This plugin also includes a **Fix with AI** feature, described below, that hands findings off to Claude Code directly from the findings panel. If you want AI coding assistant integration without the findings panel itself, see [Sigrid Axis](../axis/README.md).
+This plugin also includes a **Fix with AI** feature, described below, that hands findings off to Claude Code directly from the findings panel. If you want AI coding assistant integration without the findings panel itself, see [Sigrid Axis: Agent Integrations](../axis/README.md).
 
 What you can do with it:
 
