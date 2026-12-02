@@ -146,10 +146,39 @@ class SecurityInlineResultsReport(InlineResultsFragment, SecurityMarkdownReport)
 
 
 class ArchitectureInlineResultsReport(InlineResultsFragment, ArchitectureMarkdownReport):
+    # No "objectiveMet": architecture feedback is currently warning-only, so it is always true.
+    # An agent could read that as "the architecture is fine", so it's left out.
     def buildPayload(self, feedback, options):
         return {
             "capability": self.getCapability().shortName,
-            "objectiveMet": self.isObjectiveSuccess(feedback, options),
             "baseline": feedback.get("baseline"),
-            "findings": feedback.get("dependencyFeedback", [])
+            "findings": [self.buildDependency(dep) for dep in self.getNegativeFeedback(feedback)],
+            "improvedFindings": [self.buildDependency(dep) for dep in self.getPositiveFeedback(feedback)]
         }
+
+    def buildDependency(self, dependency):
+        return {
+            "qualification": dependency["qualification"],
+            "activity": dependency["activity"],
+            "type": dependency.get("type"),
+            "count": dependency.get("count"),
+            "source": {**self.buildEndpoint(dependency["sourceHierarchy"]), "lines": dependency.get("lines", [])},
+            "target": self.buildEndpoint(dependency["targetHierarchy"])
+        }
+
+    def buildEndpoint(self, hierarchy):
+        return {"file": self.getFilePath(hierarchy), "components": self.getComponentNames(hierarchy)}
+
+    def getFilePath(self, hierarchy):
+        file = next((se for se in hierarchy if se["type"] == "FILE"), None)
+        return file["name"] if file else None
+
+    def getComponentNames(self, hierarchy):
+        components = [se for se in hierarchy if se["type"] == "CODE_COMPONENT"]
+        return [component["name"] for component in components if not self.isVirtualFilesComponent(component)]
+
+    def isVirtualFilesComponent(self, component):
+        # Sigrid groups files in a component's root into a virtual "{path}$Files" component
+        # (see docs/reference/aq-json-export-format.md). It's not a real path, and the file
+        # path already shows the file sits in that root, so dropping it loses nothing.
+        return component["name"].endswith("$Files")
