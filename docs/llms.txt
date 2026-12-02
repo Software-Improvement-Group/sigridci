@@ -84,7 +84,7 @@
 - [The Output Quality tab](https://docs.sigrid-says.com/axis-dashboard/output-quality.html)
 - [Axis Dashboard definitions](https://docs.sigrid-says.com/axis-dashboard/definitions.html)
 
-## Sigrid Axis: Agent Integrations
+## Sigrid Axis: Agents
 
 - [Overview](https://docs.sigrid-says.com/axis/)
 - [Installation](https://docs.sigrid-says.com/axis/installation.html)
