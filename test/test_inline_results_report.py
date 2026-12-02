@@ -206,7 +206,47 @@ class InlineResultsReportTest(TestCase):
 
         output = json.loads(output.getvalue().strip().split("\n")[1])
 
-        self.assertEqual(len(output["findings"]), 2)
+        self.assertNotIn("objectiveMet", output)
+        self.assertEqual(output["improvedFindings"], [])
+        self.assertEqual(output["findings"], [
+            {
+                "qualification": "UNDESIRABLE",
+                "activity": "INCREASED",
+                "type": "CODE_CALL",
+                "count": 1,
+                "source": {"file": "b/b.ts", "components": ["b", "b1"], "lines": [[10, 20]]},
+                "target": {"file": "c/c.ts", "components": ["c"]}
+            },
+            {
+                "qualification": "CYCLIC",
+                "activity": "INTRODUCED",
+                "type": "CODE_CALL",
+                "count": None,
+                "source": {"file": "b/b.ts", "components": ["b", "b1", "b11"], "lines": []},
+                "target": {"file": "a/a.ts", "components": ["a"]}
+            }
+        ])
+
+    def testArchitectureFeedbackSeparatesRemovedDependencies(self):
+        self.options.capabilities = [ARCHITECTURE]
+        component = [{"name": "x", "shortName": "x", "type": "CODE_COMPONENT"},
+                     {"name": "x$Files", "shortName": "Files", "type": "CODE_COMPONENT"}]
+        feedback = {
+            "baseline": "2026-08-17",
+            "dependencyFeedback": [
+                {"qualification": "CYCLIC", "activity": "REMOVED", "sourceHierarchy": component, "targetHierarchy": component},
+                {"qualification": "UNKNOWN", "activity": "INTRODUCED", "sourceHierarchy": component, "targetHierarchy": component}
+            ]
+        }
+
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            InlineResultsReport({}).generate("1234", {ARCHITECTURE : feedback}, self.options)
+
+        output = json.loads(output.getvalue().strip().split("\n")[1])
+
+        self.assertEqual(output["findings"], [])
+        self.assertEqual(len(output["improvedFindings"]), 1)
+        self.assertEqual(output["improvedFindings"][0]["source"], {"file": None, "components": ["x"], "lines": []})
 
     def testOpenSourceHealthFeedbackShouldBeRelativeToPrevious(self):
         self.options.capabilities = [OPEN_SOURCE_HEALTH]

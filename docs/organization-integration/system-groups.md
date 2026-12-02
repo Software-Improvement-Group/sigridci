@@ -33,7 +33,6 @@ Portfolio
 ```
 
 - **Access cascades down.** A role on a group applies to all systems and groups below it. A role on *Retail* applies to *Online shop*, *Stores* and every system inside them. See [roles and access](system-groups-access.md).
-- **Names are unique across the whole portfolio.** This applies to system names and group names together: two systems cannot have the same name (not even in different groups), two groups cannot have the same name, and a system cannot have the same name as a group.
 - **A system has exactly one direct parent group.** That parent group can itself be part of a larger hierarchy above it. A system cannot be in two groups at the same time. Moving a system to another group does not change its identity, so Sigrid CI configuration and API integrations keep working.
 - **You can nest up to 6 levels deep.**
 
@@ -58,11 +57,15 @@ In the *Structure and access* overview, system groups are indicated by a folder 
 
 1. Go to **Portfolio settings > Structure and access**.
 2. By default, the overview opens on portfolio level (top-level). If you want to create a system group within deeper existing system groups, first navigate into the existing system group within which you want to create a new group.
-3. Click [+ Subgroup], enter a unique name, and save. Note that creating top-level groups (directly in the portfolio) can only be done by Admin users.
+3. Click [+ Subgroup], enter a [unique name](#names-must-be-unique), and save. Note that creating top-level groups (directly in the portfolio) can only be done by Admin users.
 
 <img src="../images/system-groups-add-subgroup.png" width="700" />
 
 A new group is empty. Nobody has access to it except Admins and people who have a role on one of its parent groups, through inheritance.
+
+#### Names must be unique
+
+System (group) names are unique across the whole portfolio. This applies to system names and group names together: two systems cannot have the same name (not even in different groups), two groups cannot have the same name, and a system cannot have the same name as a group.
 
 ### Add systems or groups into another group
 
