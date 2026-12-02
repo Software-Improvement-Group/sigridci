@@ -15,7 +15,7 @@ AI coding assistants change how your teams build software. Sigrid Axis Dashboard
 
 ## Sigrid Core, Sigrid Axis, and Axis Dashboard
 
-[Sigrid Core](../capabilities/portfolio-dashboard-plans.md) analyzes the current state of your complete source code and shows you the quality and risk profile of your systems. [Sigrid Axis: Agent Integrations](../axis/README.md) bring that analysis to AI coding agents, so agents work with your measured architecture and quality standards.
+[Sigrid Core](../capabilities/portfolio-dashboard-plans.md) analyzes the current state of your complete source code and shows you the quality and risk profile of your systems. [Sigrid Axis: Agents](../axis/README.md) bring that analysis to AI coding agents, so agents work with your measured architecture and quality standards.
 
 Sigrid Axis Dashboard is the portfolio view on the result. It does not analyze anything on its own. It combines the measurements Sigrid collects every week into three metrics per portfolio and per system:
 
