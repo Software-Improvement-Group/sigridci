@@ -146,7 +146,8 @@ class SecurityInlineResultsReport(InlineResultsFragment, SecurityMarkdownReport)
 
 
 class ArchitectureInlineResultsReport(InlineResultsFragment, ArchitectureMarkdownReport):
-    # No "objectiveMet": architecture feedback is warning-only, so it would always be true.
+    # No "objectiveMet": architecture feedback is currently warning-only, so it is always true.
+    # An agent could read that as "the architecture is fine", so it's left out.
     def buildPayload(self, feedback, options):
         return {
             "capability": self.getCapability().shortName,
