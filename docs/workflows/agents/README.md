@@ -6,7 +6,7 @@ redirect_from:
 
 # Guidelines for using agents with Sigrid
 
-Each of these guides follows one job through on a real codebase: what to configure, what a session looks like, and how to check what the agent did. They use [Sigrid Axis: Agent Integrations](../../axis/README.md), so [install it](../../axis/installation.md) first.
+Each of these guides follows one job through on a real codebase: what to configure, what a session looks like, and how to check what the agent did. They use [Sigrid Axis Agents](../../axis/README.md), so [install it](../../axis/installation.md) first.
 
 - [Building with Guardrails](building-with-guardrails.md) puts Guardrails in the feature loop, so the agent checks each file it writes before you see the diff.
 - [Preventing architecture drift](preventing-architecture-drift.md) checks an agent's diff against Sigrid's measured dependency graph before it merges.
