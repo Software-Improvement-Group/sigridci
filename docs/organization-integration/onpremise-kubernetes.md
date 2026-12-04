@@ -666,7 +666,7 @@ Notes:
 
 ### Source code links for Azure DevOps Server and Gerrit
 
-When Sigrid cannot fetch a file, the Code Explorer shows an *Open in external VCS* button instead, which opens the file in the source code platform in a new browser tab. This is always the case for Azure DevOps Server and Gerrit, which don't support OAuth. For GitLab, GitHub and Azure DevOps (cloud), it happens when no OAuth connection is configured. These links do not need a registration in the Helm chart, but the user has to be able to access the repository in that platform.
+When Sigrid cannot fetch a file, the Code Explorer shows an *Open in external VCS* (version control system) button instead, which opens the file in the source code platform in a new browser tab. This is always the case for Azure DevOps Server and Gerrit, which don't support OAuth. For GitLab, GitHub and Azure DevOps (cloud), it happens when no OAuth connection is configured. These links do not need a registration in the Helm chart, but the user has to be able to access the repository in that platform.
 
 For Gerrit, the link opens the file in the [Gitiles plugin](https://gerrit.googlesource.com/gitiles/), so that plugin must be installed. See [analysis with Gerrit and Jenkins](onpremise-analysis-gerrit-jenkins.md#source-code-in-sigrid).
 

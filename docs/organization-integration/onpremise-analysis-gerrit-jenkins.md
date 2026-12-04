@@ -7,7 +7,7 @@ This page shows how to run Sigrid-Multi-Analyzer in a Jenkins job for Gerrit, an
 
 ## Source code in Sigrid
 
-Sigrid shows an *Open in external VCS* button, which opens the file in Gerrit, instead of showing the file itself, see [source code links](onpremise-kubernetes.md#source-code-links-for-azure-devops-server-and-gerrit). This needs the [Gitiles plugin](https://gerrit.googlesource.com/gitiles/) in Gerrit, which shows source code in Gerrit. No OAuth registration is needed, so you don't need `SIGRID_SOURCES_REGISTRATION_ID`.
+Sigrid shows an *Open in external VCS* (version control system) button, which opens the file in Gerrit, instead of showing the file itself, see [source code links](onpremise-kubernetes.md#source-code-links-for-azure-devops-server-and-gerrit). This needs the [Gitiles plugin](https://gerrit.googlesource.com/gitiles/) in Gerrit, which shows source code in Gerrit. No OAuth registration is needed, so you don't need `SIGRID_SOURCES_REGISTRATION_ID`.
 
 ## Storing variables
 

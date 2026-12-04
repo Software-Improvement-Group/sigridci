@@ -73,7 +73,7 @@ code depends on your version control platform:
 | Gerrit | Link | Yes, with Jenkins as CI/CD platform | [Gerrit with Jenkins](onpremise-analysis-gerrit-jenkins.md) |
 
 - **In Sigrid:** Sigrid fetches the file from the platform through an OAuth connection, and shows it in the Code Explorer next to the findings.
-- **Link:** the Code Explorer shows an *Open in external VCS* button, which opens the file in the platform in a new browser tab. Sigrid does not show the file itself. GitLab, GitHub and Azure DevOps (cloud) also show this button when no OAuth connection is configured.
+- **Link:** the Code Explorer shows an *Open in external VCS* (version control system) button, which opens the file in the platform in a new browser tab. Sigrid does not show the file itself. GitLab, GitHub and Azure DevOps (cloud) also show this button when no OAuth connection is configured.
 
 Sigrid can analyze code from other version control platforms as well, but it does not show the source code or post feedback for them.
 
