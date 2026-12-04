@@ -33,7 +33,7 @@ From then on, every metric on every tab is about the systems in that category on
 
 The portfolio filter is a category, not a fixed list of systems. If you change the period, the portfolio filter keeps its category and picks up the systems that belong to it in the new period. A portfolio filter that no system matches in the new period is cleared.
 
-On the Dashboard tab, the summary then speaks about the *filtered portfolio*:
+On the Overview tab, the summary then speaks about the *filtered portfolio*:
 
 <img src="../images/axis-dashboard/navigating/filtered-summary.png" width="800" />
 
@@ -48,10 +48,10 @@ Select a system name in a list, or a bubble in a chart, to see the same metrics 
 
 * **Breadcrumb:** the portfolio name, followed by the system name.
 * **Back to portfolio:** returns to the same tab of the portfolio.
-* **System view:** the tabs available for a system. The Dashboard tab is not offered, because a system has nothing to compare with.
+* **System view:** the tabs available for a system. The Overview tab is not offered, because a system has nothing to compare with.
 * **Period:** works as before.
 
-Note that currently you cannot zoom into a single system from the Dashboard page.
+Note that currently you cannot zoom into a single system from the Overview page.
 {: .attention }
 
 A portfolio filter you set on the portfolio does not apply when you open a system, the selected period is kept.

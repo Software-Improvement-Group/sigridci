@@ -6,10 +6,11 @@ permalink: /axis-dashboard/
 
 AI coding assistants change how your teams build software. Sigrid Axis Dashboard shows what that change looks like across your portfolio: how much of your new code is AI-generated, how fast your teams deliver, and whether the quality of the new code holds up. In short, it answers the following questions, focusing on recent and long-term trends:
 
-1. How far has AI generated code spread across our portfolio?
-2. Are we delivering faster?
-3. Is the quality of our new code holding up?
-4. Which systems stand out, and where should we look first?
+1. What does the adoption curve indicate about the portfolio’s current AI adoption stage?
+2. What is the recent adoption trend?
+3. Are we delivering faster?
+4. Is the quality of our new code holding up?
+5. Which systems stand out, and where should we look first?
 
 <img src="../images/axis-dashboard/overview/portfolio.png" width="1000" />
 
