@@ -61,6 +61,6 @@ The check needs a published system and a [Sigrid profile](configuration.md#the-s
 
 Neither check sees vulnerable dependencies or duplication spread across files. The quality gate reads one file at a time, and the drift check only looks at the references between directories.
 
-The [`change-feedback`](skills.md#change-feedback) skill covers those before you push. It runs Sigrid CI on your working tree for maintainability, open-source, and security, which finds vulnerable dependencies and duplication across files.
+The [`change-feedback`](skills.md#change-feedback) skill covers those before you push. It runs Sigrid CI on your working tree for maintainability, open-source, architecture, and security, which finds vulnerable dependencies and duplication across files.
 
 An instruction to the agent is followed most of the time, and the agent is the one who decides it has finished. [Sigrid CI](../sigridci-integration/using-sigridci.md) in a pre-commit hook or in your pipeline gives you a check the agent cannot decide it has already satisfied.
