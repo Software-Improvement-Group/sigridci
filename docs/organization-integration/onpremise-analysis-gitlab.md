@@ -7,7 +7,7 @@ This page shows how to run Sigrid-Multi-Analyzer in GitLab CI/CD, and how to rec
 
 ## Source code in Sigrid
 
-Sigrid shows source code files from GitLab in the Code Explorer. This needs an OAuth registration in the Helm chart, see [connection to source code repositories](onpremise-kubernetes.md#g-optional-connection-to-source-code-repositories). Set `SIGRID_SOURCES_REGISTRATION_ID` to the ID of that registration, unless it is the only one in the Helm chart. Without the registration, Sigrid shows an *Open in external VCS* button instead.
+Sigrid shows source code files from GitLab in the Code Explorer. This needs an OAuth registration in the Helm chart, see [connection to source code repositories](onpremise-kubernetes.md#g-optional-connection-to-source-code-repositories). Set `SIGRID_SOURCES_REGISTRATION_ID` to the name of that registration: the key under `sigrid-api.config.repositories.data.registration` in the Helm chart, for example `gitlab-onprem`. Without the registration, Sigrid shows an *Open in external VCS* button instead.
 
 ## Storing variables
 
@@ -34,7 +34,7 @@ Sigrid posts its feedback as a comment on the merge request, using the following
 
 To create the token:
 
-- Create a [group or project access token](https://docs.gitlab.com/ee/user/project/settings/project_access_tokens.html), or a personal access token of a service account, with the `api` scope. The token needs a role that can comment on merge requests in the projects, such as *Reporter* or higher.
+- Create a [group or project access token](https://docs.gitlab.com/ee/user/project/settings/project_access_tokens.html), or a personal access token of a user per person or per team, with the `api` scope. The token needs a role that can comment on merge requests in the projects, such as *Reporter* or higher.
 - Store it as the masked `CICD_COMMENT_TOKEN` variable, see [storing variables](#storing-variables).
 
 Sigrid detects merge request pipelines through the `CI_MERGE_REQUEST_IID` variable. GitLab only sets this variable in merge request pipelines, so the analysis job needs a rule that runs it there, as in the example below.
@@ -48,16 +48,15 @@ Add this job to the `.gitlab-ci.yml` of the project:
 sigrid-publish:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-  image:
-    name: "571600876202.dkr.ecr.eu-central-1.amazonaws.com/softwareimprovementgroup/sigrid-multi-analyzer:$SIGRID_VERSION"
   variables:
     CUSTOMER: "company_name"
     SYSTEM: "$CI_PROJECT_NAME"
     SIGRID_URL: "https://sigrid.my-company.com"
     SIGRID_VERSION: "1.0.20261120"
     SIGRID_SOURCES_REGISTRATION_ID: "gitlab-onprem"
-    # Secrets: SIGRID_CI_TOKEN and CICD_COMMENT_TOKEN are masked CI/CD variables of the project or group.
-    # GitLab passes them to the job automatically. Never put their values in this file.
+    # SIGRID_CI_TOKEN and CICD_COMMENT_TOKEN are masked CI/CD variables. Never put their values in this file.
+  image:
+    name: "571600876202.dkr.ecr.eu-central-1.amazonaws.com/softwareimprovementgroup/sigrid-multi-analyzer:$SIGRID_VERSION"
   script:
     - "run-analyzers --publish"
 ```
@@ -79,38 +78,44 @@ spec:
       default: "$CI_PROJECT_NAME"
     stage:
       default: test
+    sigrid_version:
+      default: "1.0.20261120"
 ---
 sigrid-publish:
   stage: $[[ inputs.stage ]]
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-  image:
-    name: "571600876202.dkr.ecr.eu-central-1.amazonaws.com/softwareimprovementgroup/sigrid-multi-analyzer:$SIGRID_VERSION"
   variables:
     CUSTOMER: "company_name"
     SYSTEM: "$[[ inputs.system ]]"
     SIGRID_URL: "https://sigrid.my-company.com"
-    SIGRID_VERSION: "1.0.20261120"
     SIGRID_SOURCES_REGISTRATION_ID: "gitlab-onprem"
-    # Secrets: SIGRID_CI_TOKEN and CICD_COMMENT_TOKEN are masked CI/CD variables of the project or group.
-    # Never put their values in this file.
+    # SIGRID_CI_TOKEN and CICD_COMMENT_TOKEN are masked CI/CD variables. Never put their values in this file.
+  image:
+    name: "571600876202.dkr.ecr.eu-central-1.amazonaws.com/softwareimprovementgroup/sigrid-multi-analyzer:$[[ inputs.sigrid_version ]]"
   script:
     - "run-analyzers --publish"
 ```
 {% endraw %}
 
-Tag a release of the project, for example `1.0.0`. Each team then adds this to its `.gitlab-ci.yml`:
+Each team then adds this to its `.gitlab-ci.yml`:
 
 {% raw %}
 ```yaml
 include:
-  - component: $CI_SERVER_FQDN/my-group/sigrid-templates/sigrid-publish@1.0.0
+  - component: $CI_SERVER_FQDN/my-group/sigrid-templates/sigrid-publish@main
     inputs:
       system: "my-system"
+
+sigrid-publish:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
 ```
 {% endraw %}
 
-The component holds the values that are the same for all projects, so you update the Sigrid version in one place. The secrets still come from the CI/CD variables of each project or its group, so the component contains no secrets. CI/CD components need GitLab 17.0 or later. On older versions, put the job in a normal YAML file in the shared project, and include it with [`include: project`](https://docs.gitlab.com/ee/ci/yaml/#includeproject).
+The rule has to be repeated in the project's own `.gitlab-ci.yml`: GitLab only creates [merge request pipelines](https://docs.gitlab.com/ci/pipelines/merge_request_pipelines/) when that file has a matching rule. A rule that only comes from an `include`, such as a component, is not enough.
+
+The component holds the values that are the same for all projects, so you update the Sigrid version in one place: the `sigrid_version` input. The secrets still come from the CI/CD variables of each project or its group, so the component contains no secrets. CI/CD components need GitLab 17.0 or later. On older versions, put the job in a normal YAML file in the shared project, and include it with [`include: project`](https://docs.gitlab.com/ee/ci/yaml/#includeproject).
 
 ## Contact and support
 

@@ -7,7 +7,7 @@ This page shows how to run Sigrid-Multi-Analyzer in GitHub Actions, and how to r
 
 ## Source code in Sigrid
 
-Sigrid shows source code files from GitHub in the Code Explorer. This needs an OAuth registration in the Helm chart, see [connection to source code repositories](onpremise-kubernetes.md#g-optional-connection-to-source-code-repositories). Set `SIGRID_SOURCES_REGISTRATION_ID` to the ID of that registration, unless it is the only one in the Helm chart. Without the registration, Sigrid shows an *Open in external VCS* button instead.
+Sigrid shows source code files from GitHub in the Code Explorer. This needs an OAuth registration in the Helm chart, see [connection to source code repositories](onpremise-kubernetes.md#g-optional-connection-to-source-code-repositories). Set `SIGRID_SOURCES_REGISTRATION_ID` to the name of that registration: the key under `sigrid-api.config.repositories.data.registration` in the Helm chart, for example `github-onprem`. Without the registration, Sigrid shows an *Open in external VCS* button instead.
 
 ## Storing variables
 
@@ -31,7 +31,7 @@ Sigrid posts its feedback as a comment on the pull request, using the following 
 
 To create the token:
 
-- In GitHub, go to *Settings → Developer settings → Personal access tokens*, preferably of a service account.
+- In GitHub, go to *Settings → Developer settings → Personal access tokens* of the user that posts the comment, for example a user per person or per team.
 - Create a fine-grained token for the target repositories with *Issues* and *Pull requests* set to *Read and write*, or a classic token with the `repo` scope. Sigrid posts the comment through GitHub's issue comments API, which pull requests share with issues.
 - Store it as the `CICD_COMMENT_TOKEN` secret, see [storing variables](#storing-variables).
 
@@ -55,7 +55,7 @@ jobs:
       SYSTEM: ${{ github.event.repository.name }}
       SIGRID_URL: https://sigrid.my-company.com
       SIGRID_SOURCES_REGISTRATION_ID: github-onprem
-      # Secrets: repository or organization secrets, mapped explicitly. Never put their values in this file.
+      # SIGRID_CI_TOKEN and CICD_COMMENT_TOKEN are secrets. Never put their values in this file.
       SIGRID_CI_TOKEN: ${{ secrets.SIGRID_CI_TOKEN }}
       CICD_COMMENT_TOKEN: ${{ secrets.CICD_COMMENT_TOKEN }}
     steps:
@@ -64,7 +64,7 @@ jobs:
 ```
 {% endraw %}
 
-This example does not contain all variables you may need. For example, add `SIGRID_CA_CERT` and `CICD_CA_CERT` if Sigrid or GitHub Enterprise Server uses a private CA. See [environment variables](onpremise-analysis.md#sigrid-multi-analyzer-environment-variables) for the full list. Sigrid-Multi-Analyzer converts `SYSTEM` to a valid system name, for example lowercase, and uses the original value as display name. Replace the image name if you use a copy of the image in your own registry, and use a self-hosted runner if GitHub-hosted runners cannot reach Sigrid.
+This example does not contain all variables you may need, see [environment variables](onpremise-analysis.md#sigrid-multi-analyzer-environment-variables). Replace the image name if you use your own container registry.
 
 ## Sharing the pipeline with other teams
 
@@ -76,7 +76,7 @@ name: Sigrid
 on: [pull_request]
 jobs:
   sigrid:
-    uses: my-org/sigrid-workflows/.github/workflows/sigrid.yml@v1
+    uses: my-org/sigrid-workflows/.github/workflows/sigrid.yml@main
     secrets: inherit
 ```
 {% endraw %}
