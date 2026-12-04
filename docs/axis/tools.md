@@ -26,6 +26,7 @@ Every tool takes a `customer` and a `system`, the names in your Sigrid URL. For 
 | `architecture_get_internal` | [Auto-fix Agents](autofix-agents.md) |
 | `architecture_get_external_deps` | [Auto-fix Agents](autofix-agents.md) |
 | `architecture_get_worst_dirs` | [Auto-fix Agents](autofix-agents.md) |
+| `architecture_get_findings` | [Auto-fix Agents](autofix-agents.md) |
 
 ## Guardrails
 
@@ -120,6 +121,16 @@ The architecture tools read Sigrid Core's dependency graph, which describes the 
 
 - `path`: rank the directories inside this path instead of across the whole system.
 - `min_volume`: leave out directories at or below this volume in person-years. The default is 0.2. Lower it, for example to 0.01, to see leaf directories on a small system.
+
+`architecture_get_findings` lists the dependencies Sigrid flagged as architecture problems, file to file, with the components they connect and, when known, the lines of the call sites. Findings between the largest components come first. Each finding has one of two qualifications:
+
+- `UNDESIRABLE`: the dependency breaks an [architecture rule](../reference/analysis-scope-configuration.md#highlighting-undesirable-dependencies) your team configured.
+- `CYCLIC`: the dependency is part of a cycle between components. A cycle may list one direction only. If that is the case, the other direction shows up in the outgoing dependencies of the target, from `architecture_get_external_deps`.
+
+These findings have no status, so `update_finding` does not work for them. The call-site lines describe the baseline, like the rest of the graph, so check them in the file before you act on them. It takes these parameters:
+
+- `path`: only findings whose source or target file is under this path. Leave it out for the whole system.
+- `limit`: how many findings to return. The default is 25. The response reports the `total`, and `truncated` is true when there are more.
 
 ## Tool selection
 

@@ -102,13 +102,14 @@ The agent investigated eight coupling findings, concluded the high fan-in was de
 
 ### Explore the architecture
 
-The three `architecture.*` tools are read-only, so they inform a plan without changing anything. We would reach for them in this order:
+The four `architecture_*` tools are read-only, so they inform a plan without changing anything. We would reach for them in this order:
 
 1. `architecture_get_worst_dirs` to find where restructuring pays off. The ranking is weighted by volume, so a low rating on a large component outranks the same rating on a small one.
 2. `architecture_get_internal` to see how a directory hangs together. Call it without a path first for the system's top-level components, then drill into the one you care about.
 3. `architecture_get_external_deps` on whatever you plan to change, for its blast radius. It returns one hop per call, so follow a returned path with another call to go deeper.
+4. `architecture_get_findings` for the dependencies Sigrid already flagged: the ones that break your team's architecture rules, and the ones that form a cycle between components. Pass a `path` to keep only the findings around the code you plan to change.
 
-Here are two prompts that use them:
+Here are three prompts that use them:
 
 ```
 Before I refactor the Analyses component in [customer]/[system], map its internal structure and tell me which sub-parts are most tightly coupled.
@@ -116,6 +117,10 @@ Before I refactor the Analyses component in [customer]/[system], map its interna
 
 ```
 I want to change [file] in [customer]/[system]. What depends on it, and what does it depend on? Treat anything with a high call count as higher risk and call it out.
+```
+
+```
+Which dependencies in [customer]/[system] break our architecture rules or form a cycle? For the biggest cycle, tell me which direction is cheaper to break.
 ```
 
 ### Triage security and reliability findings

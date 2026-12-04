@@ -69,6 +69,8 @@ The report names one directory and describes the problem and the fix in terms of
 - **Boundary:** the directory mixes two unrelated jobs, or part of it belongs next door. The fix is to move, split, or merge.
 - **Enforcement:** the rest of the system reaches into the directory's internals. The fix is a facade, or rerouting callers to one that already exists.
 
+The evidence in the report comes from the graph: the calls per file, and the dependencies Sigrid flagged around the directory, such as a cycle between two of its children or a call that breaks one of your [architecture rules](../../reference/analysis-scope-configuration.md#highlighting-undesirable-dependencies). A cycle often means the boundary between two parts sits in the wrong place. `autofix` uses the same flagged dependencies to find the call sites to change, and counts a cycle as broken once one of its directions has no calls left.
+
 The directory it names is often not the one with the lowest rating. The report lists what it set aside and why, such as test code, a utility directory whose coupling Sigrid does not score, or a parent whose rating mostly reflects its children. If nothing qualifies, it says so, and that is a useful answer too.
 
 ### Discuss the plan

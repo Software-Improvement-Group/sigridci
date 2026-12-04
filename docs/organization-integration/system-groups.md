@@ -1,11 +1,8 @@
 # System groups
 
-**Upcoming:** access management in Sigrid will move to system groups on **30 November 2026**. See [Migrating to system groups](system-groups-migration.md) for what changes for existing users and how to prepare.
-{: .attention }
-
 <img src="../images/system-groups-structure-and-access.png" width="520" class="floatRight" />
 
-System groups make it possible to organize the systems in a Sigrid portfolio into a hierarchy, one that reflects the organizational structure or any other hierarchy of choice, for example divisions, departments and teams. Every system is part of a group, and groups can contain other groups. System groups offer a new step in navigating and reviewing the software portfolio, as well as a better and easier way to manage access to systems in Sigrid.
+System groups make it possible to organize the systems in a Sigrid portfolio into a hierarchy, one that groups the systems in a way that suits you, for example by division and team, by functional area, or any other hierarchy of choice. Every system is part of a group, and groups can contain other groups. System groups offer a new step in navigating and reviewing the software portfolio, as well as a better and easier way to manage access to systems in Sigrid.
 
 Access management is the first feature that is available for system groups. Instead of granting users access to individual systems, access is granted on a group. All users with access to a group automatically have access to the systems and groups below it. When a system is added to a group, the right users can see it straight away. When the organization changes, a system is moved to another group instead of updating permissions one by one. This provides a clearer overview of who has access to what, and takes less effort to keep up to date.
 
@@ -14,8 +11,8 @@ The hierarchy that system groups provide is also the foundation for further capa
 ## The added value of system groups
 
 - **Group-based access:** When a system is added to a group, everyone with access to that group automatically gets access to the system. This enables easier and more consistent access management, at lower effort.
-- **Nested structure.** Groups can contain other groups, so you can mirror your organization (for example division > department > team). Access cascades down the hierarchy.
-- **Group-level tokens.** Tokens can now be attached to a group instead of a person, so your automations keep working without a dependency on personal tokens. See [group-level tokens](authentication-tokens-group.md).
+- **Nested structure.** Groups can contain other groups, so you can group systems at several levels (for example the systems of a division, a department and a team). Access cascades down the hierarchy.
+- **Group-level tokens.** Tokens can be attached to a group instead of a person, so your automations keep working without a dependency on personal tokens. Available from 2 January 2027. See [group-level tokens](authentication-tokens-group.md).
 
 If you are already using Sigrid, see [migrating to system groups](system-groups-migration.md) to learn what changes for your existing users and roles.
 
@@ -36,7 +33,6 @@ Portfolio
 ```
 
 - **Access cascades down.** A role on a group applies to all systems and groups below it. A role on *Retail* applies to *Online shop*, *Stores* and every system inside them. See [roles and access](system-groups-access.md).
-- **Names are unique across the whole portfolio.** This applies to system names and group names together: two systems cannot have the same name (not even in different groups), two groups cannot have the same name, and a system cannot have the same name as a group.
 - **A system has exactly one direct parent group.** That parent group can itself be part of a larger hierarchy above it. A system cannot be in two groups at the same time. Moving a system to another group does not change its identity, so Sigrid CI configuration and API integrations keep working.
 - **You can nest up to 6 levels deep.**
 
@@ -61,11 +57,15 @@ In the *Structure and access* overview, system groups are indicated by a folder 
 
 1. Go to **Portfolio settings > Structure and access**.
 2. By default, the overview opens on portfolio level (top-level). If you want to create a system group within deeper existing system groups, first navigate into the existing system group within which you want to create a new group.
-3. Click [+ Subgroup], enter a unique name, and save. Note that creating top-level groups (directly in the portfolio) can only be done by Admin users.
+3. Click [+ Subgroup], enter a [unique name](#names-must-be-unique), and save. Note that creating top-level groups (directly in the portfolio) can only be done by Admin users.
 
 <img src="../images/system-groups-add-subgroup.png" width="700" />
 
 A new group is empty. Nobody has access to it except Admins and people who have a role on one of its parent groups, through inheritance.
+
+#### Names must be unique
+
+System (group) names are unique across the whole portfolio. This applies to system names and group names together: two systems cannot have the same name (not even in different groups), two groups cannot have the same name, and a system cannot have the same name as a group.
 
 ### Add systems or groups into another group
 
@@ -95,6 +95,6 @@ Deleting a system group removes the access that came with it. An Owner who delet
 
 ## Managing system groups via the API
 
-Because the way permissions are managed changes fundamentally with system groups, the user management API endpoints need to be redeveloped. The endpoints for managing system groups will be released together with system groups. The adjusted user management endpoints will be released soon after, by 7 December 2026.
+Because the way permissions are managed changes fundamentally with system groups, the user management API endpoints have been redeveloped. The adjusted user management endpoints, and the endpoints for managing system groups, are available with the release of system groups.
 
-Documentation for these endpoints will be available as soon as they have been released. For general information about the API, see the [Sigrid API documentation](../integrations/sigrid-api-documentation.md).
+For information about the API, see the [Sigrid API documentation](../integrations/sigrid-api-documentation.md).

@@ -1,15 +1,12 @@
 # Roles and access for system groups
 
-**Upcoming:** system groups will be available from **30 November 2026**.
-{: .attention }
-
 Access in Sigrid is always a combination of three things:
 
 1. **Who:** a user or a user group
 2. **What:** a system or a system group
 3. **Role:** Owner, Contributor or Viewer
 
-With the introduction of [system groups](system-groups.md), the management of roles and access will move from user-level to system-group-level. That means that users can still be organized into user groups, but the action of appointing access permissions (for individual users or for user groups) is configured on system groups – a user's access will be solely determined based on the access configured on a system group for the individual user or a user group that the user is part of.
+With the introduction of [system groups](system-groups.md), the management of roles and access has moved from user-level to system-group-level. That means that users can still be organized into user groups, but the action of appointing access permissions (for individual users or for user groups) is configured on system groups – a user's access will be solely determined based on the access configured on a system group for the individual user or a user group that the user is part of.
 
 The only exception to this is Admin users. Since Admin permissions are always portfolio-wide and involve permissions that exceed system groups level, Admin permissions are set on the user level.
 
@@ -65,11 +62,12 @@ Owner rights apply within the group the Owner owns (and below it). Admin rights 
 | Manage System Group Membership | ✅✅ | ✅ (1) |  |  |
 | Edit System Group Members | ✅✅ | ✅ (1) |   |  |
 | Edit System Group Details | ✅✅ | ✅ (1) |   |  |
-| Manage group-level tokens | ✅✅ | ✅ (1) |  |  |
+| Manage group-level tokens\* | ✅✅ | ✅ (1) |  |  |
 
 ✅ **Limited Scope:** User is only able to perform this action on systems that are explicitly accessible to the user  
 ✅✅ **Global Scope**: User is able to perform this action across any system in the portfolio  
-(1) Only for Groups the user is Owner of, or groups nested inside the group that the user is Owner of
+(1) Only for Groups the user is Owner of, or groups nested inside the group that the user is Owner of  
+\* Group-level tokens are available from 2 January 2027
 
 ## Inheritance of access
 
@@ -95,9 +93,17 @@ Example: Sam gets Contributor on *Retail* and Owner on *Online shop*.
 
 You can receive access to the same system through several routes, for example directly, through one or more user groups, or through a parent group. **The highest access wins.** Access is never reduced by another route.
 
+## Where to grant access
+
+Grant access as high up in the hierarchy as makes sense, and let inheritance do the rest. Some examples:
+
+- **A team needs access to all of its systems:** Create a system group for the team, put the team's systems in it, and give the team's user group a role on that group. When a system is added to the group later, the team can see it without any further changes.
+- **A user needs access to one system:** Grant that user a role on the system itself. This is also how you change the access of a single user.
+- **A user needs to manage access for part of the portfolio:** Make that user Owner of the system group for that part of the portfolio.
+
 ## User groups
 
-A user group is a simple collection of users. With the release of system groups, a user group has no system access of its own anymore. In the new situation the same result can be achieved by giving a user group a role in a system group, via **Structure and access**. Every member of the user group then has that role on that group (and, through inheritance, below it).
+A user group is a simple collection of users. A user group has no system access of its own. The same result can be achieved by giving a user group a role in a system group, via **Structure and access**. Every member of the user group then has that role on that group (and, through inheritance, below it).
 
 Individual users can also be given a role on a system group directly. If a user receives access through several routes, the highest role applies.
 

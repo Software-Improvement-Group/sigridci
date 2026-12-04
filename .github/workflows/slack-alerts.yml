@@ -11,7 +11,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: "Software-Improvement-Group/sigrid-integrations"
-      - run: "./slack-security-findings/daily_findings.py --customer sig --system sigridci-client"
+      - run: "./slack-security-findings/daily_findings.py --customer sig --system sigridci-client sigrid-integrations sigrid-jetbrains-plugin sigrid-vscode-extension mendix-studio-pro-integration"
         env:
           SIGRID_CI_TOKEN: "${{ secrets.SIGRID_CI_TOKEN }}"
           SECURITY_FINDINGS_WEBHOOK: "${{ secrets.SECURITY_FINDINGS_WEBHOOK }}"

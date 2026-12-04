@@ -2,7 +2,7 @@
 permalink: /axis/
 ---
 
-# Sigrid Axis
+# Sigrid Axis: Agents
 
 Sigrid Axis gives your AI coding agents Sigrid's analysis of your own system while they work, so they can anchor each change in your measured architecture, plan what is worth fixing, catch problems before they merge, and improve the code that is already there.
 
