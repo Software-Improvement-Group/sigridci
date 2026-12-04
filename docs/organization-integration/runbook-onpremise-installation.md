@@ -360,45 +360,39 @@ You can now start inviting more people to Sigrid if so desired.
 ### Setup your project
 
 - Login to e.g. GitLab.
-- Preferably, set up project secrets based on your use case.  
-*You can also set them up at the organization or group level, but ensure you are not unintentionally overriding any default project variables in the process.*
-  - `CUSTOMER: "company_name"`
-  - `SIGRID_CI_TOKEN: "Sigrid Token"`  
-  - `SIGRID_VERSION: "should match ImageTag from helm global"`
-  - `SIGRID_SOURCES_REGISTRATION_ID: "gitlab-onprem"`  
-  The name of your source code repository as configured in the helm chart.
+- Create a GitLab access token with the `api` scope, so Sigrid can post its feedback as a merge request comment. See [merge request feedback](onpremise-analysis-gitlab.md#merge-request-feedback).
 - Browse to your test project.
   - For efficient Sigrid setup, use a minimal test project in the CI pipeline. This allows for quicker iterations. Once configured correctly, you can analyze any project size.
 - Create a test-branch.
 - Create a pipeline.
-  - Example: Where all secrets except SYSTEM can be omitted if already templated or stored as secrets in e.g. your GitLab. Also override image name if you're pulling from your own container registry.
+  - Example test pipeline, with all values written in the file. Use the image tag that matches `imageTag` in the Helm chart, and replace the image name if you use your own container registry.
     {% raw %}
     ```yaml
     sigrid-publish:
-      image:
-        # Pulls from the private part of SIG's registry at DockerHub; you may need to log in first, or replace this with the image name as cached in your internal registry:
-        name: "softwareimprovementgroup/sigrid-multi-analyzer:$SIGRID_VERSION"
-      variables:
-        # These are all environment variables. For defaults, see the table below.
-        # Note that typically, all environment variables marked as "shared" in the table
-        # below would be set globally in the CI/CD environment:
-        CUSTOMER: "company_name"
-        SYSTEM: "$CI_PROJECT_NAME"
-        SIGRID_URL: "https://my-sigrid.example.com"
-        SIGRID_CI_TOKEN: "secret"
-        SIGRID_SOURCES_REGISTRATION_ID: "gitlab-onprem"
       rules:
         - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      variables:
+        CUSTOMER: "company_name"
+        SYSTEM: "$CI_PROJECT_NAME"
+        SIGRID_URL: "https://sigrid.my-company.com"
+        SIGRID_CI_TOKEN: "your-sigrid-token"  # test only, see below
+        CICD_COMMENT_TOKEN: "your-gitlab-token"  # test only, see below
+        SIGRID_SOURCES_REGISTRATION_ID: "gitlab-onprem"
+      image:
+        name: "571600876202.dkr.ecr.eu-central-1.amazonaws.com/softwareimprovementgroup/sigrid-multi-analyzer:1.0.20261120"
       script:
         - "run-analyzers --publish"
     ```
     {% endraw %}
+  - **Only use this for a first test.** Never put `SIGRID_CI_TOKEN` or `CICD_COMMENT_TOKEN` in the pipeline file in production: anyone who can read the repository can read them. Remove the tokens from the file after testing, and revoke them in Sigrid and GitLab. For production, store them as masked CI/CD variables, see [analysis with GitLab CI/CD](onpremise-analysis-gitlab.md), which also covers merge request feedback and other platforms.
 - Optional: Create an analysis scope.
   - By default, a scope file is generated and used for analysis. In many cases, this is sufficient. If you want more control over the analysis results, 
     for example, to include or exclude certain file extensions or folders, you can define your own scope.
   - Create a `sigrid.yaml` file in the root of your test project.
   - Comprehensive documentation can be found here: [Analysis-scope-configuration](../reference/analysis-scope-configuration.md)
 - Commit changes to your test project.
+- Open a merge request from the test-branch, so the pipeline runs.
+- Check that Sigrid posts its feedback as a comment on the merge request.
 
 ### Verify a successful analysis
 
