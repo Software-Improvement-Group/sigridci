@@ -17,7 +17,7 @@ import os
 import ssl
 import urllib.parse
 import urllib.request
-from typing import Union
+from typing import Any, Union
 
 from .combined_markdown_feedback_report import CombinedMarkdownFeedbackReport
 from .report import Report
@@ -47,13 +47,17 @@ class AzurePullRequestReport(Report):
             # We want to update the existing comment, to avoid spamming people with new
             # comments every time they make a commit. We have no way to persist this,
             # so we need to check the existing comments.
-            existingId = self.findExistingSigridCommentThreadId(options)
+            existing = self.findExistingSigridComment(options)
 
-            if existingId == None:
-                self.callAzure("POST", self.buildRequestBody(markdown, feedback, options), None)
+            if existing is None:
+                self.callAzure("POST", self.buildRequestBody(markdown, feedback, options), self.buildURL(None))
                 UploadLog.log("Published new feedback to Azure DevOps")
             else:
-                self.callAzure("PATCH", self.buildRequestBody(markdown, feedback, options), existingId)
+                # Updating the thread will not change the comment text.
+                # So we need to update the comment and thread status separately.
+                threadId, commentId = existing
+                self.callAzure("PATCH", {"content": markdown}, self.buildCommentURL(threadId, commentId))
+                self.callAzure("PATCH", {"status": self.getCommentStatus(feedback, options)}, self.buildURL(threadId))
                 UploadLog.log("Updated existing feedback in Azure DevOps")
         except SystemExit as e:
             print(f"Failed to publish feedback to Azure DevOps: {e}")
@@ -63,35 +67,39 @@ class AzurePullRequestReport(Report):
             "SYSTEM_PULLREQUEST_PULLREQUESTID" in os.environ and \
             options.runMode == RunMode.FEEDBACK_ONLY
 
-    def findExistingSigridCommentThreadId(self, options: PublishOptions) -> Union[str, None]:
-        existingThreads = json.load(self.callAzure("GET", None, None))
+    def findExistingSigridComment(self, options: PublishOptions) -> Union[tuple[str, str], None]:
+        existingThreads = json.load(self.callAzure("GET", None, self.buildURL(None)))
 
         for thread in existingThreads["value"]:
-            for comment in thread["comments"]:
-                if self.masterReport.isExistingFeedback(options, comment.get("content")):
-                    return thread["id"]
+            for comment in thread.get("comments", []):
+                if not comment.get("isDeleted") and self.masterReport.isExistingFeedback(options, comment.get("content")):
+                    return thread["id"], comment["id"]
 
         return None
 
-    def callAzure(self, method, body, threadId):
-        request = urllib.request.Request(self.buildURL(threadId), json.dumps(body).encode("utf-8"))
-        request.method = method
+    def callAzure(self, method: str, body: Union[dict[str, Any], None], url: str) -> Any:
+        data = json.dumps(body).encode("utf-8") if body is not None else None
+        request = urllib.request.Request(url, data, method=method)
         request.add_header("Authorization", f"Bearer {os.environ['SYSTEM_ACCESSTOKEN']}")
         request.add_header("Content-Type", "application/json")
 
         api = ApiCaller("Azure DevOps", pollInterval=5)
         return api.retryRequest(lambda: urllib.request.urlopen(request, context=self.sslContext))
 
-    def buildURL(self, threadId):
+    def buildURL(self, threadId: Union[str, None]) -> str:
         baseURL = os.environ["SYSTEM_TEAMFOUNDATIONCOLLECTIONURI"]
         project = urllib.parse.quote(os.environ["SYSTEM_TEAMPROJECTID"], safe="")
-        repo = urllib.parse.quote(os.environ.get("BUILD_REPOSITORY_ID", os.environ["BUILD_REPOSITORY_NAME"]), safe="")
+        repo = urllib.parse.quote(os.environ.get("BUILD_REPOSITORY_ID") or os.environ["BUILD_REPOSITORY_NAME"], safe="")
         pr = urllib.parse.quote(os.environ["SYSTEM_PULLREQUEST_PULLREQUESTID"], safe="")
 
         if threadId:
             return f"{baseURL}{project}/_apis/git/repositories/{repo}/pullRequests/{pr}/threads/{threadId}?api-version={self.AZURE_API_VERSION}"
         else:
             return f"{baseURL}{project}/_apis/git/repositories/{repo}/pullRequests/{pr}/threads?api-version={self.AZURE_API_VERSION}"
+
+    def buildCommentURL(self, threadId: str, commentId: str) -> str:
+        baseURL = self.buildURL(threadId).split("?")[0]
+        return f"{baseURL}/comments/{commentId}?api-version={self.AZURE_API_VERSION}"
 
     def buildRequestBody(self, markdown, feedback, options):
         return {
