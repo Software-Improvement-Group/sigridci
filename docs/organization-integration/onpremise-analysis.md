@@ -28,19 +28,17 @@ The following GitLab job illustrates how to run an analysis:
 {% raw %}
 ```yaml
 sigrid-publish:
-  image:
-    # Pulls from the private part of SIG's AWS ECR registry; you may need to log in first, or replace this with the image name as cached in your internal registry:
-    name: "571600876202.dkr.ecr.eu-central-1.amazonaws.com/softwareimprovementgroup/sigrid-multi-analyzer:$SIGRID_VERSION"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
   variables:
-    # These are all environment variables. For defaults, see the table below.
-    # Note that typically, all environment variables marked as "shared" in the table
-    # below would be set globally in the CI/CD environment:
     CUSTOMER: "company_name"
     SYSTEM: "$CI_PROJECT_NAME"
     SIGRID_URL: "https://sigrid.my-company.com"
-    SIGRID_CI_TOKEN: "secret"
-    SIGRID_CA_CERT: my_sigrid_cert.pem
+    SIGRID_VERSION: "1.0.20261120"
     SIGRID_SOURCES_REGISTRATION_ID: "gitlab-onprem"
+    # SIGRID_CI_TOKEN is a masked CI/CD variable. Never put its value in this file.
+  image:
+    name: "571600876202.dkr.ecr.eu-central-1.amazonaws.com/softwareimprovementgroup/sigrid-multi-analyzer:$SIGRID_VERSION"
   script:
     - "run-analyzers --publish"
 ```
@@ -48,8 +46,8 @@ sigrid-publish:
 
 Note that the image name contains a reference to the Docker image tag (`$SIGRID_VERSION` in this example). 
 It is important that the tag matches the tags used in Sigrid's Helm chart: all components of 
-Sigrid must always use the same version. SIG recommends using an environment-wide variable 
-instead of hardcoding the tag.
+Sigrid must always use the same version. You can also consider setting `SIGRID_VERSION` as a 
+group-level CI/CD variable, so you update it in one place.
 
 In GitLab, a CI/CD pipeline job with an `image` property starts the named Docker image, mounts a 
 directory into it where it (automatically) checks out the source code of the current project, 
@@ -70,8 +68,8 @@ set exit code).
 
 Sigrid-Multi-Analyzer is configured with environment variables. The following table lists all 
 environment variables with their defaults, if any. When provided with a default, you can override 
-them, but you're not required to do so unless needed in your situation. All variables are required 
-except `SIGRID_CA_CERT`, which is required when Sigrid uses a custom or non-public CA for TLS certificate validation.
+them, but you're not required to do so unless needed in your situation. The *Required* column shows 
+which variables you always need; the notes below the table explain when you need the others.
 
 We distinguish two types of environment variables:
 - Shared: these typically have the same value across different CI/CD projects for the same Sigrid 
@@ -115,13 +113,14 @@ Notes:
   the project name of the current CI/CD project (e.g., the pre-configured `$CI_PROJECT_NAME` 
   variable in GitLab).
 - `SIGRID_CA_CERT`: Path to custom CA certificate used to validate TLS connections to Sigrid, e.g. `my_sigrid_cert.pem`
-- `CICD_CA_CERT`: Path to custom CA certificate used to validate TLS connections to your CI/CD platform (GitLab, GitHub Enterprise, Azure DevOps) when posting PR comments. Falls back to `SIGRID_CA_CERT` if not set
+- `CICD_CA_CERT`: Path to custom CA certificate used to validate TLS connections to your CI/CD platform (GitLab, GitHub Enterprise, Azure DevOps, Gerrit) when posting PR comments. Falls back to `SIGRID_CA_CERT` if not set
 - `SIGRID_URL`: (sub-)domain where this Sigrid On-Premise deployment is hosted, e.g. 
   `https://sigrid.mycompany.com`.
 - `SIGRID_CI_TOKEN`: a personal access token created in Sigrid's UI.
 - `SIGRID_VERSION`: specifies the version tag of the Sigrid-Multi-Analyzer container.
   Ensure that the version matches the version used for the Sigrid web application you have deployed in Kubernetes.
-- `SIGRID_SOURCES_REGISTRATION_ID`: the ID of the OAuth client registration provided in `values.yaml` of Sigrid's Helm chart.
+- `SIGRID_SOURCES_REGISTRATION_ID`: the name of the OAuth client registration in Sigrid's Helm chart: the key under `sigrid-api.config.repositories.data.registration`, for example `gitlab-onprem`, see [connection to source code repositories](onpremise-kubernetes.md#g-optional-connection-to-source-code-repositories).
+  Not needed for Azure DevOps Server and Gerrit, which have no OAuth registration.
 - `CICD_COMMENT_TOKEN`: Token used to post Sigrid feedback as a merge/pull request comment on your CI/CD platform.
   GitLab: access token with `api` scope. GitHub: fine-grained token with *Issues* and *Pull requests* write permission, or a classic token with `repo` scope.
   Not needed for Azure DevOps, which uses the built-in pipeline token. See [PR comment feedback](#platform-specific-setup) below.
@@ -339,7 +338,7 @@ settings yourself, as for [manual publishing](#manually-publishing-a-system-to-s
 
 If your CI/CD platform uses a certificate from an internal CA not in the default trust store, set `CICD_CA_CERT` to
 that CA certificate. If Sigrid and your CI/CD platform share the same CA, `SIGRID_CA_CERT` is sufficient, since
-`CICD_CA_CERT` falls back to it automatically. Gerrit uses its own variables for this, see its page.
+`CICD_CA_CERT` falls back to it automatically.
 
 ## Contact and support
 
