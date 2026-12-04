@@ -101,7 +101,7 @@ Before you push, run the checks that see the whole change. `/architecture-drift`
 /change-feedback
 ```
 
-It runs Sigrid CI on your working tree for maintainability, open-source, and security, and reports what the file-by-file check could not see, such as duplication across files. It publishes nothing to Sigrid, and it needs your token in a `SIGRID_CI_TOKEN` or `SIGRID_TOKEN` environment variable, separate from the one in your keychain.
+It runs Sigrid CI on your working tree for maintainability, open-source, security, and architecture, and reports what the file-by-file check could not see, such as duplication across files. It publishes nothing to Sigrid, and it needs your token in a `SIGRID_CI_TOKEN` or `SIGRID_TOKEN` environment variable, separate from the one in your keychain.
 
 ## Check that the gate fired
 
