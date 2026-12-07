@@ -1267,27 +1267,29 @@ In Sigrid, access to systems is managed through system groups. Your systems are 
 
 These endpoints replace the deprecated `PUT .../users/{userID}/permissions` and `PUT .../groups/{groupID}/permissions` endpoints. They do not work the same way, so you cannot simply swap one for the other. The deprecated endpoints _replace_ the complete list of systems a user or group has access to. The system group endpoints _grant_ or _revoke_ a role on one system group at a time.
 
+In the system group endpoints below, `...` stands for `https://sigrid-says.com/rest/auth/api`.
+
 #### Changing the access of a single user
 
 There is no separate endpoint for changing the permissions of one specific user. Since the user permissions endpoint is deprecated, you do this through the system group endpoints as well. Every system is a system group of its own, so giving someone access to a system means granting them a role on that system's system group. Taking the access away again works the same way, using `batch-delete`.
 
-1. Find the system group of the system with `GET .../system-groups`. Look for the entry with `type` `SYSTEM` and the name of your system in `name`.
-2. Grant the role with `POST .../system-groups/{systemgroupId}/permissions/users:batch-create`, or revoke it with `users:batch-delete`. There are examples of both below.
+1. Find the system group of the system with `GET .../system-groups/{customer}`. Look for the entry with `type` `SYSTEM` and the name of your system in `name`.
+2. Grant the role with `POST .../system-groups/{customer}/{systemgroupId}/permissions/users:batch-create`, or revoke it with `users:batch-delete`. There are examples of both below.
 
 If you grant the role on a subgroup instead, the user gets access to every system in that subgroup.
 
 The following endpoints are available:
 
-- `GET https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups`: Returns all system groups of the portfolio that you can access
-- `GET https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}`: Returns a system group based on its unique identifier
-- `POST https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups`: Creates a system group below an existing parent
-- `PATCH https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}`: Updates the display name and/or description of a system group
-- `PUT https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}/parent`: Moves a system group below another parent
-- `DELETE https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}`: Deletes a system group
-- `POST https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}/permissions/users:batch-create`: Grants roles to users
-- `POST https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}/permissions/users:batch-delete`: Revokes the access of users
-- `POST https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}/permissions/user-groups:batch-create`: Grants roles to authorization groups
-- `POST https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}/permissions/user-groups:batch-delete`: Revokes the access of authorization groups
+- `GET https://sigrid-says.com/rest/auth/api/system-groups/{customer}`: Returns all system groups of the portfolio that you can access
+- `GET https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgroupId}`: Returns a system group based on its unique identifier
+- `POST https://sigrid-says.com/rest/auth/api/system-groups/{customer}`: Creates a system group below an existing parent
+- `PATCH https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgroupId}`: Updates the display name and/or description of a system group
+- `PUT https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgroupId}/parent`: Moves a system group below another parent
+- `DELETE https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgroupId}`: Deletes a system group
+- `POST https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgroupId}/permissions/users:batch-create`: Grants roles to users
+- `POST https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgroupId}/permissions/users:batch-delete`: Revokes the access of users
+- `POST https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgroupId}/permissions/user-groups:batch-create`: Grants roles to authorization groups
+- `POST https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgroupId}/permissions/user-groups:batch-delete`: Revokes the access of authorization groups
 
 The response format upon successful request of a single system group looks like the following:
 
@@ -1320,14 +1322,14 @@ The response format upon successful request of a single system group looks like 
 
 #### Response bodies per endpoint
 
-| Endpoint                                                  | Status | Response body                                                  |
-|-----------------------------------------------------------|--------|----------------------------------------------------------------|
-| `GET .../system-groups`                                   | `200`  | Object with a `systemGroups` list                              |
-| `GET .../system-groups/{systemgroupId}`                   | `200`  | The system group                                               |
-| `POST .../system-groups`                                  | `201`  | The created system group, plus a `Location` header             |
-| `PATCH .../system-groups/{systemgroupId}`                 | `200`  | The updated system group                                       |
+| Endpoint                                             | Status | Response body                                      |
+|------------------------------------------------------|--------|----------------------------------------------------|
+| `GET .../system-groups/{customer}`                   | `200`  | Object with a `systemGroups` list                  |
+| `GET .../system-groups/{customer}/{systemgroupId}`   | `200`  | The system group                                   |
+| `POST .../system-groups/{customer}`                  | `201`  | The created system group, plus a `Location` header |
+| `PATCH .../system-groups/{customer}/{systemgroupId}` | `200`  | The updated system group                           |
 
-Every "system group" in the table has the format of the single system group shown above. `GET .../system-groups` wraps these in an object. The portfolio (root) group has `type` `PORTFOLIO` and a `null` `parentId`, and a system has `type` `SYSTEM`:
+Every "system group" in the table has the format of the single system group shown above. `GET .../system-groups/{customer}` wraps these in an object. The portfolio (root) group has `type` `PORTFOLIO` and a `null` `parentId`, and a system has `type` `SYSTEM`:
 
 ```json
 {
@@ -1393,7 +1395,7 @@ To create a system group, use the following request body. The `description` is o
 To update a subgroup with `PATCH`, send the `displayName`, the `description` or both. At least one of them is required, and the `displayName` cannot be blank:
 
 ```shell
-$ curl 'https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}' -X PATCH \
+$ curl 'https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgroupId}' -X PATCH \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer {SIGRID_PERSONAL_TOKEN}' \
   -d '{ "displayName": "Division A", "description": "All systems of division A" }'
@@ -1402,7 +1404,7 @@ $ curl 'https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-
 To move a system group below another parent, send the `parentId` of the new parent to `PUT .../parent`:
 
 ```shell
-$ curl 'https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}/parent' -X PUT \
+$ curl 'https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgroupId}/parent' -X PUT \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer {SIGRID_PERSONAL_TOKEN}' \
   -d '{ "parentId": "9b2c0e0a-1c1d-4f6e-8a55-0d3f2a9d6b11" }'
@@ -1411,7 +1413,7 @@ $ curl 'https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-
 To grant roles, send a non-empty list to `users:batch-create` or `user-groups:batch-create`:
 
 ```shell
-$ curl 'https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}/permissions/users:batch-create' -X POST \
+$ curl 'https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgroupId}/permissions/users:batch-create' -X POST \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer {SIGRID_PERSONAL_TOKEN}' \
   -d '[
@@ -1422,7 +1424,7 @@ $ curl 'https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-
 To revoke access, send a non-empty list of IDs to `users:batch-delete` or `user-groups:batch-delete`:
 
 ```shell
-$ curl 'https://sigrid-says.com/rest/auth/api/user-management/{customer}/system-groups/{systemgroupId}/permissions/users:batch-delete' -X POST \
+$ curl 'https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgroupId}/permissions/users:batch-delete' -X POST \
   -H 'Content-Type: application/json' \
   -H 'Authorization: Bearer {SIGRID_PERSONAL_TOKEN}' \
   -d '[ "d987c69d-464f-4276-bea8-5780cc782b97" ]'
