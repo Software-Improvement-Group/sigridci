@@ -46,10 +46,11 @@ Setup only reads the repository and writes the profile. It never changes your co
 /change-feedback [maintainability|architecture|open-source|security]
 ```
 
-Gives you Sigrid's verdict on your local changes before you commit or push, without starting a remote pipeline or publishing anything to Sigrid. With no argument, it runs maintainability, open-source, and security.
+Gives you Sigrid's verdict on your local changes before you commit or push, without starting a remote pipeline or publishing anything to Sigrid. With no argument, it runs all four models.
 
-- **Maintainability, open-source, and security** run [Sigrid CI](../sigridci-integration/using-sigridci.md) on your working tree, in one run for all three. This needs Python 3.9 or later, network access to `github.com` to fetch the Sigrid CI scripts, and your token in a `SIGRID_CI_TOKEN` or `SIGRID_TOKEN` environment variable. A run can take up to 30 minutes.
-- **Architecture** runs the same check as [`architecture-drift`](#architecture-drift).
+It runs [Sigrid CI](../sigridci-integration/using-sigridci.md) on your working tree, in one run for all the models you ask for. This needs Python 3.9 or later, network access to `github.com` to fetch the Sigrid CI scripts, and your token in a `SIGRID_CI_TOKEN` or `SIGRID_TOKEN` environment variable. A run can take up to 30 minutes. A model your Sigrid license does not include is skipped.
+
+For architecture, it reports the findings your change adds and the ones it removes, without a pass or fail. To see every new dependency in your diff, use [`architecture-drift`](#architecture-drift).
 
 ### `architecture-drift`
 
@@ -57,7 +58,7 @@ Gives you Sigrid's verdict on your local changes before you commit or push, with
 /architecture-drift
 ```
 
-Checks your local change for architecture drift before you push it. This is the diff-level check of [Guardrails](guardrails.md#set-up-the-architecture-drift-check), and it is the same check as `change-feedback architecture`.
+Checks your local change for architecture drift before you push it. This is the diff-level check of [Guardrails](guardrails.md#set-up-the-architecture-drift-check). Unlike `change-feedback architecture`, which reports only Sigrid's architecture findings, it looks at every new dependency in the diff.
 
 It finds the new references across directories in your diff and checks each one against Sigrid's measured dependency graph. By default it diffs against the baseline branch from your profile, as `<baseline>...HEAD`. Ask for the staged or unstaged changes instead if you have not committed yet. A reference that matches an existing dependency is clean. One that adds a dependency, closes a cycle, or goes around a facade is drift, and the report names the file it should route through instead.
 
@@ -112,7 +113,7 @@ For open-source triage, the research agent queries package registries and adviso
 Fixes what a plan named, as commits on a local branch.
 
 - **Maintainability** refactors the candidates from the plan one at a time, runs your tests before and after each change, and checks every changed file with Guardrails.
-- **Architecture** moves or splits files, adds a facade, or reroutes calls, then recounts the call sites against the numbers `diagnose` predicted.
+- **Architecture** moves or splits files, adds a facade, or reroutes calls, then recounts the call sites against the numbers `diagnose` predicted, and checks the diff with `architecture-drift`. When the fix targets Sigrid's architecture findings, it also runs `change-feedback architecture` to confirm they are resolved.
 - **Security and reliability** fix the will-fix findings, one commit each. At the end, `autofix` asks whether to set them to `FIXED` in Sigrid.
 - **Open-source** makes one commit per dependency, verified with `change-feedback open-source`. A dependency that turns out to need a person goes in the report with the options the research found.
 
