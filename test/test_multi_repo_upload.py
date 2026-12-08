@@ -19,7 +19,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 # Load the script as a module without executing __main__
 _SCRIPT = Path(__file__).resolve().parent.parent / "multi-repository-upload" / "sigrid-git-upload.py"

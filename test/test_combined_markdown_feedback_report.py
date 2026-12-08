@@ -17,7 +17,7 @@ import json
 import os
 from unittest import TestCase, mock
 
-from sigridci.sigridci.capability import Capability, ALL_CAPABILITIES, SECURITY
+from sigridci.sigridci.capability import ALL_CAPABILITIES, SECURITY
 from sigridci.sigridci.publish_options import PublishOptions, RunMode
 from sigridci.sigridci.reports.combined_markdown_feedback_report import CombinedMarkdownFeedbackReport
 
