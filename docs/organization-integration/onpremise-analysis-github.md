@@ -64,7 +64,7 @@ jobs:
 ```
 {% endraw %}
 
-This example does not contain all variables you may need, see [environment variables](onpremise-analysis.md#sigrid-multi-analyzer-environment-variables). Replace the image name if you use your own container registry.
+This example does not contain all variables you may need, see [environment variables](onpremise-analysis.md#sigrid-multi-analyzer-environment-variables). Replace the container image name if you use your own container registry.
 
 ## Sharing the pipeline with other teams
 

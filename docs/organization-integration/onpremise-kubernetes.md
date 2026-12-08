@@ -29,7 +29,7 @@ Sigrid requires:
 - (F) Access to an S3-compatible object store (e.g., Amazon's own S3 or [MinIO](https://min.io)).
 
 Optional dependencies:
-- (G) OAuth connection to one or more source code repositories (can be GitLab, GitHub, Azure DevOps (cloud), or a combination).
+- (G) OAuth connection to one or more version control systems (can be GitLab, GitHub, Azure DevOps (cloud), or a combination).
 
 ## (A) Docker image registry
 

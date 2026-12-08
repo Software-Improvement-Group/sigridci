@@ -44,12 +44,12 @@ sigrid-publish:
 ```
 {% endraw %}
 
-Note that the image name contains a reference to the Docker image tag (`$SIGRID_VERSION` in this example). 
+Note that the image name contains a reference to the container image tag (`$SIGRID_VERSION` in this example). 
 It is important that the tag matches the tags used in Sigrid's Helm chart: all components of 
 Sigrid must always use the same version. You can also consider setting `SIGRID_VERSION` as a 
 group-level CI/CD variable, so you update it in one place.
 
-In GitLab, a CI/CD pipeline job with an `image` property starts the named Docker image, mounts a 
+In GitLab, a CI/CD pipeline job with an `image` property starts the named container image, mounts a 
 directory into it where it (automatically) checks out the source code of the current project, 
 and runs the command(s) provided in the `script` tag. Other CI/CD environments provide a similar 
 structure, although details may differ:
@@ -337,7 +337,7 @@ On other CI/CD platforms, the analysis runs as well, but Sigrid does not post fe
 settings yourself, as for [manual publishing](#manually-publishing-a-system-to-sigrid).
 
 If your CI/CD platform uses a certificate from an internal CA not in the default trust store, set `CICD_CA_CERT` to
-that CA certificate. If Sigrid and your CI/CD platform share the same CA, `SIGRID_CA_CERT` is sufficient, since
+the path of that CA certificate. If Sigrid and your CI/CD platform share the same CA, `SIGRID_CA_CERT` is sufficient, since
 `CICD_CA_CERT` falls back to it automatically.
 
 ## Contact and support

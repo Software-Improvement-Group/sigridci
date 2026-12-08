@@ -3,7 +3,7 @@
 This documentation covers on-premise Sigrid. It is not applicable for cloud-based Sigrid.
 {: .attention }
 
-This page shows how to run Sigrid-Multi-Analyzer in Azure Pipelines, for both Azure DevOps (cloud) and Azure DevOps Server, and how to receive Sigrid's feedback in pull requests. It builds on the general [analysis configuration](onpremise-analysis.md), which describes the environment variables and certificates.
+This page shows how to run Sigrid-Multi-Analyzer in Azure Pipelines, for both Azure DevOps (cloud) and Azure DevOps Server (on-premise installation), and how to receive Sigrid's feedback in pull requests. It builds on the general [analysis configuration](onpremise-analysis.md), which describes the environment variables and certificates.
 
 ## Source code in Sigrid
 
@@ -68,7 +68,7 @@ jobs:
 ```
 {% endraw %}
 
-This example does not contain all variables you may need, see [environment variables](onpremise-analysis.md#sigrid-multi-analyzer-environment-variables). For example, set `CICD_CA_CERT` if Azure DevOps Server uses a private CA. Replace the image name if you use your own container registry.
+This example does not contain all variables you may need, see [environment variables](onpremise-analysis.md#sigrid-multi-analyzer-environment-variables). For example, set `CICD_CA_CERT` if Azure DevOps Server uses a private CA. Replace the container image name if you use your own container registry.
 
 ## Sharing the pipeline with other teams
 

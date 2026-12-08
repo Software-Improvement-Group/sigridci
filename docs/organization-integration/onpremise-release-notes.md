@@ -17,7 +17,7 @@ The Helm chart is published under the name `sigrid-stack`.
 
 ### Release 1.0.20261204
 
-**Improved:** Security analysis in Sigrid-Multi-Analyzer is faster. It now uses incremental analysis by default, so it only analyzes what changed since the previous analysis. The incremental speed-up starts from the second analysis with this release: the first one stores the results that later analyses build on.
+**Improved:** Security analysis in Sigrid-Multi-Analyzer is faster. It now uses incremental analysis by default, so it only analyzes what changed since the previous analysis. The incremental speed-up starts from the second analysis with this release: a reference to the results needs to be stored first for next analyses to build on.
 
 <details markdown="1">
 <summary>Details</summary>

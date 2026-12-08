@@ -7,7 +7,7 @@ This page shows how to run Sigrid-Multi-Analyzer in a Jenkins job for Gerrit, an
 
 ## Source code in Sigrid
 
-Sigrid shows an *Open in external VCS* (version control system) button, which opens the file in Gerrit, instead of showing the file itself, see [source code links](onpremise-kubernetes.md#source-code-links-for-azure-devops-server-and-gerrit). This needs the [Gitiles plugin](https://gerrit.googlesource.com/gitiles/) in Gerrit, which shows source code in Gerrit. No OAuth registration is needed, so you don't need `SIGRID_SOURCES_REGISTRATION_ID`.
+Sigrid shows an *Open in external VCS* (version control system) button, which opens the file in Gerrit, instead of showing the file itself, see [source code links](onpremise-kubernetes.md#source-code-links-for-azure-devops-server-and-gerrit). This needs the [Gitiles plugin](https://gerrit.googlesource.com/gitiles/) in Gerrit, which shows source code in Gerrit. No OAuth registration is needed, so you don't need to set `SIGRID_SOURCES_REGISTRATION_ID` in your CI job.
 
 ## Storing variables
 
@@ -95,7 +95,7 @@ spec:
 ```
 {% endraw %}
 
-This example does not contain all variables you may need, see [environment variables](onpremise-analysis.md#sigrid-multi-analyzer-environment-variables). If Sigrid or Gerrit uses a private CA, mount the CA certificate in the pod and set `SIGRID_CA_CERT`, `GIT_SSL_CAINFO` (for cloning) and, if Gerrit uses a different CA than Sigrid, `CICD_CA_CERT` (for feedback). Replace the image name if you use your own container registry.
+This example does not contain all variables you may need, see [environment variables](onpremise-analysis.md#sigrid-multi-analyzer-environment-variables). If Sigrid or Gerrit uses a private CA, mount the CA certificate in the pod and set `SIGRID_CA_CERT`, `GIT_SSL_CAINFO` (for cloning) and, if Gerrit uses a different CA than Sigrid, `CICD_CA_CERT` (for feedback). Replace the container image name if you use your own container registry.
 
 ## Without the Gerrit plugin
 

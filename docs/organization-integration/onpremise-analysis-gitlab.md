@@ -62,7 +62,7 @@ sigrid-publish:
 ```
 {% endraw %}
 
-This example does not contain all variables you may need. For example, add `SIGRID_CA_CERT` and `CICD_CA_CERT` if Sigrid or GitLab uses a private CA. See [environment variables](onpremise-analysis.md#sigrid-multi-analyzer-environment-variables) for the full list. Replace the image name if you use a copy of the image in your own registry.
+This example does not contain all variables you may need. For example, add `SIGRID_CA_CERT` and `CICD_CA_CERT` if Sigrid or GitLab uses a private CA. See [environment variables](onpremise-analysis.md#sigrid-multi-analyzer-environment-variables) for the full list. Replace the container image name if you use a copy of the image in your own registry.
 
 ## Sharing the pipeline with other teams
 
