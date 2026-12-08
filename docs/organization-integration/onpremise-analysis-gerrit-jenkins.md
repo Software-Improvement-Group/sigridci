@@ -15,12 +15,12 @@ Gerrit has no CI pipelines of its own, so the analysis runs in a Jenkins job. Si
 
 | Source | Where to configure it | Use it for |
 |---|---|---|
-| Credentials | The *Credentials* of the job's folder, or consider *Manage Jenkins → Credentials* to share them with all jobs. | Secrets: `SIGRID_CI_TOKEN` as *Secret text*, the Gerrit account (`GERRIT_USER` and `GERRIT_PASSWORD`) as *Username with password*. |
+| Credentials | The *Credentials* of the job's folder, or consider *Manage Jenkins → Credentials* to share them with all jobs. | Secrets: `SIGRID_CI_TOKEN` and `GERRIT_PASSWORD` as *Secret text*. |
 | `environment` block | The `Jenkinsfile` of the job. | Values that are not secret, such as `CUSTOMER`, `SYSTEM` and `SIGRID_URL`, and for mapping credentials to variables. |
 | Global properties | *Manage Jenkins → System → Global properties → Environment variables*. Available in all jobs. | Optional: values that are not secret and the same for all jobs, so you don't repeat them in every `Jenkinsfile`. |
 | Gerrit plugin | Set by the plugin when it starts the job, or written in the `environment` block [without the plugin](#without-the-gerrit-plugin). | The change details: `GERRIT_PROJECT`, `GERRIT_BRANCH`, `GERRIT_CHANGE_ID`, `GERRIT_REFSPEC`. |
 
-A credential is not an environment variable by itself. The `Jenkinsfile` maps it to one, either with `credentials('id')` in the `environment` block or with a `withCredentials` step, as in the example below. Jenkins masks these values in the build log. To see which variables a job gets, add a step `sh 'env | sort'` to a test build.
+A credential is not an environment variable by itself. The `Jenkinsfile` maps it to one, either with `credentials('id')` in the `environment` block or with a `withCredentials` step. Jenkins masks these values in the build log. To see which variables a job gets, add a step `sh 'env | sort'` to a test build.
 
 Never put the value of a secret, such as `SIGRID_CI_TOKEN` or `GERRIT_PASSWORD`, in the `Jenkinsfile`: anyone who can read the repository can read it there.
 
@@ -36,8 +36,8 @@ Sigrid posts its feedback as a comment on the Gerrit change, using the following
 | `GERRIT_REPO` | The repository name as used within Gerrit. The Gerrit Trigger plugin provides it as `GERRIT_PROJECT`. |
 | `GERRIT_BRANCH` | The target branch of the change. Provided by the Gerrit plugin. |
 | `GERRIT_CHANGE_ID` | The Change-Id of the change, starting with `I`. Provided by the Gerrit plugin. Without it, no comment is posted. |
-| `GERRIT_USER` | The Gerrit user that posts the comment, for example a user per person or per team. You can also use it to clone the repository. It needs read access to the repositories; it doesn't vote on labels, so it needs no label permissions. |
-| `GERRIT_PASSWORD` | The HTTP password of `GERRIT_USER`, generated in Gerrit under *Settings → HTTP Credentials* and stored as a Jenkins credential. Token-based authentication is not supported. |
+| `GERRIT_USER` | The Gerrit user that posts the comment, for example a user per person or per team. It needs read access to the repositories; it doesn't vote on labels, so it needs no label permissions. |
+| `GERRIT_PASSWORD` | The HTTP password of `GERRIT_USER`, generated in Gerrit under *Settings → HTTP Credentials* and stored as a Jenkins *Secret text* credential. Token-based authentication is not supported. |
 | `CICD_CA_CERT` | The CA certificate for posting the comment, only if Gerrit uses a private CA. Falls back to `SIGRID_CA_CERT`. |
 
 ## Example pipeline
@@ -77,17 +77,17 @@ spec:
     GERRIT_BASE_URL = 'https://gerrit.my-company.com'
     GERRIT_REPO = "${env.GERRIT_PROJECT}"  // GERRIT_* change details come from the Gerrit plugin
     // SIGRID_CI_TOKEN and GERRIT_PASSWORD are Jenkins credentials. Never put their values in this file.
+    GERRIT_USER = credentials('GERRIT_USER')
+    GERRIT_PASSWORD = credentials('GERRIT_PASSWORD')
     SIGRID_CI_TOKEN = credentials('SIGRID_CI_TOKEN')
   }
   stages {
     stage('Analyze') {
       steps {
-        sh 'git clone "$GERRIT_BASE_URL/$GERRIT_REPO.git" .'
+        sh 'git clone $GERRIT_BASE_URL/$GERRIT_REPO.git .'
         // A clone only contains branches; fetch the patch set of the change
-        sh 'git fetch origin "$GERRIT_REFSPEC" && git checkout FETCH_HEAD'
-        withCredentials([usernamePassword(credentialsId: 'gerrit-sigrid', usernameVariable: 'GERRIT_USER', passwordVariable: 'GERRIT_PASSWORD')]) {
-          sh '/usr/local/bin/run-analyzers --publish'
-        }
+        sh 'git fetch origin $GERRIT_REFSPEC && git checkout FETCH_HEAD'
+        sh '/usr/local/bin/run-analyzers --publish'
       }
     }
   }
@@ -112,15 +112,15 @@ Without a Gerrit plugin, write the change details in the `environment` block you
     GERRIT_BRANCH = 'main'
     GERRIT_CHANGE_ID = 'I444ad0a3d6d96e5f8bd969fa598f43ba3082887d'  // from the commit message of the change
     // SIGRID_CI_TOKEN and GERRIT_PASSWORD are Jenkins credentials. Never put their values in this file.
+    GERRIT_USER = credentials('GERRIT_USER')
+    GERRIT_PASSWORD = credentials('GERRIT_PASSWORD')
     SIGRID_CI_TOKEN = credentials('SIGRID_CI_TOKEN')
   }
   stages {
     stage('Analyze') {
       steps {
-        sh 'git clone "$GERRIT_BASE_URL/$GERRIT_REPO.git" .'
-        withCredentials([usernamePassword(credentialsId: 'gerrit-sigrid', usernameVariable: 'GERRIT_USER', passwordVariable: 'GERRIT_PASSWORD')]) {
-          sh '/usr/local/bin/run-analyzers --publish'
-        }
+        sh 'git clone $GERRIT_BASE_URL/$GERRIT_REPO.git .'
+        sh '/usr/local/bin/run-analyzers --publish'
       }
     }
   }
