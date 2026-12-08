@@ -7,7 +7,7 @@ This page shows how to run Sigrid-Multi-Analyzer in Azure Pipelines, for both Az
 
 ## Source code in Sigrid
 
-Sigrid shows source code files from Azure DevOps (cloud) in the Code Explorer. This needs an OAuth registration in the Helm chart, see [connection to source code repositories](onpremise-kubernetes.md#g-optional-connection-to-source-code-repositories). Set `SIGRID_SOURCES_REGISTRATION_ID` to the name of that registration: the key under `sigrid-api.config.repositories.data.registration` in the Helm chart, for example `azure-devops-onprem`. Without the registration, Sigrid shows an *Open in external VCS* (version control system) button instead.
+Sigrid shows source code files from Azure DevOps (cloud) in the Code Explorer. This needs an OAuth registration in the Helm chart, see [connection to source code repositories](onpremise-kubernetes.md#g-optional-connection-to-source-code-repositories). In your CI pipeline, set `SIGRID_SOURCES_REGISTRATION_ID` to the key of that registration under `sigrid-api.config.repositories.data.registration` in the Helm chart, for example `azure-devops-onprem`. Without the registration, Sigrid shows an *Open in external VCS* (version control system) button instead.
 
 For Azure DevOps Server, Sigrid shows an *Open in external VCS* button, which opens the file in Azure DevOps Server, see [source code links](onpremise-kubernetes.md#source-code-links-for-azure-devops-server-and-gerrit). No OAuth registration is needed.
 
