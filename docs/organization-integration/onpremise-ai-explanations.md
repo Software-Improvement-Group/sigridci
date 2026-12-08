@@ -30,7 +30,7 @@ sigrid-stack:
     enabled: true
     image:
       repository: softwareimprovementgroup/ai-explanation-service
-      tag: 1.0.20260309
+      tag: 1.0.20261120
     config:
       secret:
         create: true

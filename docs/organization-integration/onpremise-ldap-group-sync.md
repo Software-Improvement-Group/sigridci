@@ -34,7 +34,7 @@ Below is an example configuration:
 ```yaml
 global:
   imageRegistry: "my-registry.example.com"
-  imageTag: "1.0.20260309"
+  imageTag: "1.0.20261120"
   hosts:
     - host: "my-sigrid.example.com"
       tls:
@@ -48,7 +48,7 @@ global:
       enabled: true
       image:
         repository: "softwareimprovementgroup/sigrid-integrations-onprem"
-        tag: "1.0.20260309"
+        tag: "1.0.20261120"
       cronJobschedule: "0 * * * *" # Cronjob schedule in cron format. For example every hour.
       config:
         SIGRID_UM_URL: "https://my-sigrid.example.com"
