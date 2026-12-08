@@ -844,6 +844,22 @@ Metadata fields marked as read-only can be updated using the `PATCH` endpoint, b
 
 The specific set of values that are allowed for each field can be found in the respective section on the [system metadata fields and allowed values](../organization-integration/metadata.md#system-metadata-fields-and-corresponding-allowed-values) on the system metadata page.
 
+### Portfolio metadata
+
+Portfolio metadata belongs to your whole portfolio, instead of to a single system. For now this is only the display name.
+
+`GET https://sigrid-says.com/rest/analysis-results/api/v1/portfolio-metadata/{customer}`: get the metadata of the portfolio of the given customer.
+
+The path parameter `{customer}` refers to your Sigrid account name.
+
+```json
+{
+  "displayName" : "Software Improvement Group"
+}
+```
+
+The display name is the one set on the portfolio metadata page in Sigrid. If no display name was set, it is your capitalized customer name.
+
 ### System lifecycle management
 
 Sigrid allows you to deactivate a given system.
