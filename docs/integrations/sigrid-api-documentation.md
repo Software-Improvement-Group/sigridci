@@ -1279,7 +1279,7 @@ Successful response format of this request would look like the following, with t
 
 ### Managing system group permissions
 
-In Sigrid, access to systems is managed through system groups. Your systems are organized in a tree, and every node in that tree is a system group, with a `type` of `PORTFOLIO`, `SUBGROUP` or `SYSTEM`. You give access by granting a user or an authorization group a role (`OWNER`, `CONTRIBUTOR` or `VIEWER`) on a system group, and the role also applies to everything below it. If you are new to this, read [what system groups are and how roles work](../organization-integration/usermanagement.md#system-groups) first.
+In Sigrid, access to systems is managed through system groups. Your systems are organized in a tree, and every node in that tree is a system group, with a `type` of `PORTFOLIO`, `SUBGROUP` or `SYSTEM`. You give access by granting a user or an authorization group a role (`OWNER`, `CONTRIBUTOR` or `VIEWER`) on a system group, and the role also applies to everything below it. If you are new to this, read [what system groups are](../organization-integration/system-groups.md) and [how roles work](../organization-integration/system-groups-access.md) first.
 
 These endpoints replace the deprecated `PUT .../users/{userID}/permissions` and `PUT .../groups/{groupID}/permissions` endpoints. They do not work the same way, so you cannot simply swap one for the other. The deprecated endpoints _replace_ the complete list of systems a user or group has access to. The system group endpoints _grant_ or _revoke_ a role on one system group at a time.
 

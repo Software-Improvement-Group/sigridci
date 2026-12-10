@@ -36,6 +36,20 @@ Portfolio
 - **A system has exactly one direct parent group.** That parent group can itself be part of a larger hierarchy above it. A system cannot be in two groups at the same time. Moving a system to another group does not change its identity, so Sigrid CI configuration and API integrations keep working.
 - **You can nest up to 6 levels deep.**
 
+## User groups versus System groups
+
+System groups and [user groups](usermanagement.md#user-groups) serve different purposes, and they work together to determine who can see what:
+
+- **System groups organize your software.** They form a hierarchy that represents your software landscape, and often your organizational landscape as well. A system is part of at most one system group.
+- **User groups organize your people.** They determine which users logically belong together, so that role management becomes easier. A user can be part of multiple user groups, for example based on team or function.
+- **Access connects the two.** You give a user or user group a role (Owner, Contributor or Viewer) on a system or system group. This role cascades down the hierarchy.
+
+<br />
+
+<img src="../images/system-groups-user-groups-overview.png" alt="Schematic overview of user management, system management and portfolio access. Users belong to zero or more user groups, and systems belong to zero or one system group. Roles (Owner, Contributor, Viewer) are assigned on systems and system groups, which determines the portfolio content a user can access. Admins always have full access, and personal and system group API tokens follow the same access model." width="1100" />
+
+For more information on roles and inheritance, see [roles and access](system-groups-access.md).
+
 ## System groups versus metadata
 
 System groups launch alongside the existing [system metadata](metadata.md) fields. However, the new organization hierarchy representation that the system groups offer overlaps with the purpose of the Division and Team metadata fields. As a result, the Division and Team metadata fields might be removed in the future. If and when that happens, communication will be shared.
