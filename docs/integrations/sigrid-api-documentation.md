@@ -1091,7 +1091,7 @@ For advanced reporting use cases, you can combine the information from this end 
 
 ### Removing subsystems
 
-The Sigrid CI script only adds subsystems, they will never disappear by themselves. If you want to remove a subsystem, users with the administrator or maintainer role can do so via the API.
+The Sigrid CI script only adds subsystems, they will never disappear by themselves. If you want to remove a subsystem, users with the administrator role can do so via the API, as can users with the owner role for the systems in their scope.
 
 ```
 POST https://sigrid-says.com/rest/inboundresults/sig/{customer}/{system}/ci/subsystems:batch-delete/v1

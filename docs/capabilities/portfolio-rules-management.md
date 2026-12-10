@@ -48,12 +48,12 @@ can exclude or re-activate a rule.
 <img src="../images/rule-exclusion-admin.png" width="900" />
 
 
-| Action | Administrator | Maintainer | Normal user |
-|---|---|---|---|
-| See the *Exclude this rule across the portfolio* action on a finding | ✓ | ✓ | ✓ |
-| Exclude a rule across the portfolio | ✓ | – | – |
-| View the list of excluded rules | ✓ | ✓ | ✓ |
-| Re-activate an excluded rule | ✓ | – | – |
+| Action | Administrator | Owner | Contributor | Viewer |
+|---|---|---|---|---|
+| See the *Exclude this rule across the portfolio* action on a finding | ✓ | ✓ | ✓ | – |
+| Exclude a rule across the portfolio | ✓ | – | – | – |
+| View the list of excluded rules | ✓ | ✓ | ✓ | ✓ |
+| Re-activate an excluded rule | ✓ | – | – | – |
 
 If you are not an Administrator and you select *Exclude this rule across the
 portfolio*, Sigrid shows a
