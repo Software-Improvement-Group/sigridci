@@ -145,10 +145,12 @@ While Sigrid requires minimal administration to gather insights in your software
 
 ### Types of users
 Sigrid has two types of users:
-- **Normal users:** Can see the systems they have been granted a role on through a system group, and can do what that role allows. See [system groups](#system-groups) for the roles.
+- **Normal users:** Can see the systems they have been granted a role on through a system group, and can do what that role allows. See [roles and access](system-groups-access.md) for the roles.
 - **Administrators:** Power users that can manage all users, user groups and system groups in the portfolio, have access to all systems, and can set portfolio-wide objectives that affect all systems.
 
-Often organizations require a degree of control to prevent improper disclosure of sensitive information between users and teams. Sigrid does this by giving normal users access only to the systems they have been granted a role on. Because administrators can see every system, finding and piece of source code in the portfolio, we recommend keeping the number of administrators small, and using the owner role of a [system group](#system-groups) to delegate the management of a part of the portfolio.
+**A user does not have a global role that determines portfolio permissions.** Access is defined by roles (Owner, Contributor or Viewer), which are granted on a specific system or [system group](system-groups.md), either directly to the user or through a [user group](#user-groups) the user is part of. A user without any role cannot see any systems. Administrator is the exception: this is a user type rather than a role, and it gives access to the entire portfolio.
+
+Often organizations require a degree of control to prevent improper disclosure of sensitive information between users and teams. Sigrid does this by giving normal users access only to the systems they have been granted a role on. Because administrators can see every system, finding and piece of source code in the portfolio, we recommend keeping the number of administrators small, and using the owner role of a [system group](system-groups.md) to delegate the management of a part of the portfolio.
 
 Tasks unique to administrators beyond user management include:
 - [Setting and using Sigrid Objectives](../capabilities/objectives.md)
@@ -159,16 +161,10 @@ Tasks unique to administrators beyond user management include:
 
 For a full breakdown of what each role can do, see [roles and access](system-groups-access.md#authorized-actions-by-role). *Note:* These actions refer to both manual actions within the Sigrid web interface as well as actions allowed [via the Sigrid API](../integrations/sigrid-api-documentation.md#managing-user-permissions).
 
-### System groups
-
-System groups organize the systems in your portfolio into a hierarchy, for example following your organization, your system landscape, or any other structure. Access is connected to this hierarchy. Users (or [user groups](#user-groups)) are granted a role on a system group, which is Owner, Contributor or Viewer. A role on a system group applies to everything below it.
-
-You manage system groups and grant access in **Portfolio settings > Structure and access**. See [system groups](system-groups.md) for how system groups work and how to manage them, and [roles and access](system-groups-access.md) for the roles, inheritance and where to grant access. You can also manage system groups through the Sigrid API. For the API, see [managing system group permissions](../integrations/sigrid-api-documentation.md#managing-system-group-permissions).
-
 ### User groups
-A user group is a collection of users, for example a team or a department. Users are grouped together so that access can be set for them as a group: you grant the user group a role on a [system group](#system-groups), and all members of the user group get that role.
+A user group is a collection of users, for example a team or a department. Users are grouped together so that access can be set for them as a group: you grant the user group a role on a [system group](system-groups.md), and all members of the user group get that role. For a schematic overview of the difference and relation between user groups and system groups, see [user groups versus system groups](system-groups.md#user-groups-versus-system-groups).
 
-#### Creating groups in User Management
+#### Creating user groups
 
 You can find the user group table on the User Management page by switching to the "User Groups" tab above the User Permissions table.
 
@@ -188,7 +184,7 @@ Switching to the Members section in the edit group dialog, the user can freely a
 
 <img src="../images/um-groups-adding-users.png" alt="User group dialog with the Members section open, showing a list of users on the left and the users added to the group on the right" width="600" />
 
-The user group does not give access to any system yet. For that, grant the group a role on a [system group](#system-groups).
+The user group does not give access to any system yet. For that, [grant the group a role on a system group](system-groups-access.md#granting-access).
 
 Some key things to keep in mind when assigning access via user groups:
 - A role that a user gets through a group is in addition to any role the user has directly. It does not overwrite it.
@@ -197,7 +193,7 @@ Some key things to keep in mind when assigning access via user groups:
 
 ### User Management via Sigrid API
 
-Apart from the web-based user interface of Sigrid, users and user groups can be managed via several endpoints available in the Sigrid API. Please see [how to manage user permissions via the API](../integrations/sigrid-api-documentation.md#managing-user-permissions) for more information. Access to systems is granted through [system groups](#system-groups); see [managing system group permissions](../integrations/sigrid-api-documentation.md#managing-system-group-permissions).
+Apart from the web-based user interface of Sigrid, users and user groups can be managed via several endpoints available in the Sigrid API. Please see [how to manage user permissions via the API](../integrations/sigrid-api-documentation.md#managing-user-permissions) for more information. Access to systems is granted through [system groups](system-groups.md); see [managing system group permissions](../integrations/sigrid-api-documentation.md#managing-system-group-permissions).
 
 ### Passwords
 The administrator can help users by resending a forgotten password or the initial temporary password.
