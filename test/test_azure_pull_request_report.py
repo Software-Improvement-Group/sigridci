@@ -108,7 +108,81 @@ class AzurePullRequestReportTest(TestCase):
         feedback = {MAINTAINABILITY : {"newCodeRatings": {}, "baselineRatings": {}, "changedCodeBeforeRatings" : {}}}
         azure.generate("1234", feedback, options)
 
-        self.assertEqual(["GET", "PATCH"], azure.calledEndPoints)
+        self.assertEqual(["GET", "PATCH", "PATCH"], azure.calledEndPoints)
+        self.assertEqual("https://example.com/threads/1/comments/2", azure.calledURLs[1])
+        self.assertEqual(["content"], list(azure.calledBodies[1].keys()))
+        self.assertIn("Sigrid CI feedback for Maintainability.", azure.calledBodies[1]["content"])
+        self.assertEqual("https://example.com/threads/1", azure.calledURLs[2])
+        self.assertEqual({"status": "closed"}, azure.calledBodies[2])
+
+    def testUpdateDoesNotAddCommentsToExistingThread(self):
+        mockAzureResponse = {
+            "value": [
+                {
+                    "id": 1,
+                    "comments": [
+                        {
+                            "id": 2,
+                            "content": "# Sigrid Maintainability feedback\n\n*Sigrid CI feedback for Maintainability.*"
+                        }
+                    ]
+                }
+            ]
+        }
+
+        azure = MockAzure(mockAzureResponse)
+        options = PublishOptions("aap", "noot", RunMode.FEEDBACK_ONLY, mkdtemp(), capabilities=[MAINTAINABILITY])
+        feedback = {MAINTAINABILITY : {"newCodeRatings": {}, "baselineRatings": {}, "changedCodeBeforeRatings" : {}}}
+        azure.generate("1234", feedback, options)
+
+        for method, body in zip(azure.calledEndPoints, azure.calledBodies):
+            if method == "PATCH":
+                self.assertNotIn("comments", body)
+
+    def testIgnoreDeletedComments(self):
+        mockAzureResponse = {
+            "value": [
+                {
+                    "id": 1,
+                    "comments": [
+                        {
+                            "id": 2,
+                            "isDeleted": True,
+                            "content": "# Sigrid Maintainability feedback\n\n*Sigrid CI feedback for Maintainability.*"
+                        }
+                    ]
+                }
+            ]
+        }
+
+        azure = MockAzure(mockAzureResponse)
+        options = PublishOptions("aap", "noot", RunMode.FEEDBACK_ONLY, mkdtemp(), capabilities=[MAINTAINABILITY])
+        feedback = {MAINTAINABILITY : {"newCodeRatings": {}, "baselineRatings": {}, "changedCodeBeforeRatings" : {}}}
+        azure.generate("1234", feedback, options)
+
+        self.assertEqual(["GET", "POST"], azure.calledEndPoints)
+
+    def testGetRequestHasNoBody(self):
+        azure = MockAzure({"value": []})
+        options = PublishOptions("aap", "noot", RunMode.FEEDBACK_ONLY, mkdtemp(), capabilities=[MAINTAINABILITY])
+        feedback = {MAINTAINABILITY : {"newCodeRatings": {}, "baselineRatings": {}, "changedCodeBeforeRatings" : {}}}
+        azure.generate("1234", feedback, options)
+
+        self.assertEqual(["GET", "POST"], azure.calledEndPoints)
+        self.assertIsNone(azure.calledBodies[0])
+
+    @patch.dict(os.environ, {
+        "SYSTEM_TEAMFOUNDATIONCOLLECTIONURI": "https://dev.azure.com/exampleorg/",
+        "SYSTEM_TEAMPROJECTID": "ExampleProject",
+        "BUILD_REPOSITORY_ID": "repo",
+        "SYSTEM_PULLREQUEST_PULLREQUESTID": "123",
+    }, clear=True)
+    def testBuildCommentURL(self):
+        report = AzurePullRequestReport(CombinedMarkdownFeedbackReport({}))
+        url = report.buildCommentURL(1, 2)
+
+        self.assertEqual("https://dev.azure.com/exampleorg/ExampleProject/_apis/git/repositories/repo/" +
+            "pullRequests/123/threads/1/comments/2?api-version=6.0", url)
 
     def testPostNewCommentIfExistingCommentIsForDifferentCapabilities(self):
         tempDir = mkdtemp()
@@ -140,12 +214,22 @@ class MockAzure(AzurePullRequestReport):
         super().__init__(CombinedMarkdownFeedbackReport({}))
         self.response = response
         self.calledEndPoints = []
+        self.calledURLs = []
+        self.calledBodies = []
 
     def isSupported(self, options):
         return True
 
-    def callAzure(self, method, body, threadId):
+    def buildURL(self, threadId):
+        return f"https://example.com/threads/{threadId}" if threadId else "https://example.com/threads"
+
+    def buildCommentURL(self, threadId, commentId):
+        return f"https://example.com/threads/{threadId}/comments/{commentId}"
+
+    def callAzure(self, method, body, url):
         self.calledEndPoints.append(method)
+        self.calledURLs.append(url)
+        self.calledBodies.append(body)
         return self
 
     def read(self):
