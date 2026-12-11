@@ -148,7 +148,7 @@ The dashed dividers split the chart in four quadrants of equal size, at the midd
 | Bottom left (rose) | Lower code change, lower quality |
 | Bottom right (amber) | Higher code change, lower quality |
 
-Select **Labels** to show the names of the systems. Hover over a bubble to see the system, its quality, its code change per 4 weeks, and its volume. Select a bubble to open the system.
+Select **Labels** to show the names of the systems. Hover over a bubble to see the system, its quality, its code change per 4 weeks, and its volume. Select a bubble to open the [System Overview](system-overview.md) of that system at its output quality. With another quality selected in the landscape, the overview opens at the row of that quality.
 
 <img src="../images/axis-dashboard/output-quality/bubble-hover.png" width="900" />
 
@@ -220,13 +220,11 @@ Use the page of a system to find out:
 _How good is the code this system delivers, and how did that develop?_
 {: .faq }
 
-Select a system in the list, or a bubble in the landscape, to see Output Quality for that system only. [Navigating Axis Dashboard](navigating.md#3-looking-at-one-system) explains how to move between the portfolio and a system.
+Select a system in the list, or a bubble in the landscape, to open the [System Overview](system-overview.md) of that system. It opens at the card [What changed in output quality](system-overview.md#what-changed-in-output-quality), with the score of each quality, its change and trend, and the links to the page of that system in Sigrid Core. [Navigating Axis Dashboard](navigating.md#3-looking-at-one-system) explains how to move between the portfolio and a system.
 
-A system has the tiles, with the links to the page of that system in Sigrid Core, and the trend. The donut, the landscape, and the list compare systems, so they are only shown for the portfolio. The tiles and the trend use the same rules as for a portfolio.
+The donut, the landscape, and the list compare systems, so they are only shown for the portfolio. The scores use the same rules as for a portfolio.
 
-<img src="../images/axis-dashboard/output-quality/system.png" width="900" />
-
-If the system changed no code in the period that Sigrid analyzed, the tiles show a dash and the text *No code change measured against the benchmark*. Select a longer period, or another system.
+If the system changed no code in the period that Sigrid analyzed, the System Overview says *No code change* and shows no output quality score. Select a longer period, or another system.
 
 ## Contact and support
 
