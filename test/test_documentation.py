@@ -67,7 +67,7 @@ class DocumentationTest(TestCase):
                 elif "github.com/user-attachments/" in match.group(1):
                     wrong.append(f"Image refers to GitHub user attachment in {file}: {match.group(1)}")
 
-        self.assertEqual(len(wrong), 0, f"The following images are invalid:\n{'\n'.join(wrong)}")
+        self.assertEqual(len(wrong), 0, "The following images are invalid:\n" + "\n".join(wrong))
 
     def testImageShouldNotDefineBothWidthAndHeightToPreserveAspectRatio(self):
         wrong = []
@@ -77,7 +77,7 @@ class DocumentationTest(TestCase):
                 if "width=" in match.group(0) and "height=" in match.group(0):
                     wrong.append(f"Image in {file} defines both width and height: {match.group(0)}")
 
-        self.assertEqual(len(wrong), 0, f"The following images are invalid:\n{'\n'.join(wrong)}")
+        self.assertEqual(len(wrong), 0, "The following images are invalid:\n" + "\n".join(wrong))
                 
     def testMenuDoesNotContainDeadLinks(self):
         with open("docs/_includes/menu.html", "r") as f:

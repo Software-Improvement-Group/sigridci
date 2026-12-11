@@ -13,7 +13,7 @@
 # limitations under the License.
 
 from enum import Enum
-from typing import Literal, Union
+from typing import Union
 
 
 class ObjectiveStatus(Enum):
