@@ -13,8 +13,8 @@ Axis Dashboard has four tabs. Together they go from summary to detail.
 | [Speed](speed.md) | Are teams merging more pull requests per developer, and how does that compare with the market? |
 | [Output Quality](output-quality.md) | Is the quality of new code holding up, for maintainability, security, and reliability? |
 
-Start with the Overview tab. Each of its tiles links to a tab with more detail.
+Start with the Overview tab. Each of its tiles links to a tab with more detail. A system has one page of its own, the [System Overview](system-overview.md).
 
 ## Portfolio and system view
 
-By default you see aggregate metrics for your whole portfolio. Select a system in a list or a chart to go to a view for that system only. [Navigating Axis Dashboard](navigating.md) explains how to switch, how to choose the period you look at, and how to set a [portfolio filter](definitions.md#portfolio-filter) on a group of systems.
+By default you see aggregate metrics for your whole portfolio. Select a system in a list or a chart to open its [System Overview](system-overview.md), the page for that system only. [Navigating Axis Dashboard](navigating.md) explains how to switch, how to choose the period you look at, and how to set a [portfolio filter](definitions.md#portfolio-filter) on a group of systems.
