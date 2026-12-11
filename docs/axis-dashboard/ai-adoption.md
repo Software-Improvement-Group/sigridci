@@ -22,7 +22,7 @@ Use the tiles to find out:
 _How much of the new code of my portfolio is AI-generated, how many systems use AI coding, and how does that compare with the period before?_
 {: .faq }
 
-The tiles have the same elements as the tiles of the Dashboard tab: a status, the question with its period, an info icon, a value, and the value of the period before. See [The Dashboard tab](dashboard.md#2-key-metrics) for what each element means. Below is what is specific to this tab.
+The tiles have the same elements as the tiles of the Overview tab: a status, the question with its period, an info icon, a value, and the value of the period before. See [The Overview tab](dashboard.md#2-key-metrics) for what each element means. Below is what is specific to this tab.
 
 ### AI adoption
 
@@ -196,7 +196,7 @@ The systems adopting AI, the AI code footprint, the stages chart, the landscape,
 
 If your organization is not licensed for AI adoption data, the tab shows a notice instead of the metrics: *AI adoption data is not part of your licence, so it is not shown.* A portfolio or system for which Sigrid has no AI adoption data shows *Adoption data unavailable*.
 
-Weeks in which no new or changed code was analyzed leave a gap in the trend, and systems without such code in the period have no stage. Use the [Data availability](dashboard.md#5-data-availability) section of the Dashboard tab to see how many systems have AI-generated code detected.
+Weeks in which no new or changed code was analyzed leave a gap in the trend, and systems without such code in the period have no stage. Use the [Data availability](dashboard.md#5-data-availability) section of the Overview tab to see how many systems have AI-generated code detected.
 
 ## Contact and support
 

@@ -40,7 +40,7 @@ Use the tiles to find out:
 _How fast did we deliver in the period, how does that compare with the market and with the period before, and how much activity is behind it?_
 {: .faq }
 
-The Speed tab shows four tiles. They have the same elements as the tiles of the Dashboard tab, described under [Key metrics](dashboard.md#2-key-metrics).
+The Speed tab shows four tiles. They have the same elements as the tiles of the Overview tab, described under [Key metrics](dashboard.md#2-key-metrics).
 
 <img src="../images/axis-dashboard/speed/tiles.png" width="900" />
 
@@ -136,10 +136,10 @@ The axes run from 0 to the highest value of the systems you see, plus a margin. 
 
 | Quadrant | Meaning |
 |---|---|
-| Top left (blue) | Low adoption, high speed |
-| Top right (green) | High adoption, high speed |
-| Bottom left (rose) | Low adoption, low speed |
-| Bottom right (amber) | High adoption, low speed |
+| Top left (blue) | Lower adoption, higher speed |
+| Top right (green) | Higher adoption, higher speed |
+| Bottom left (rose) | Lower adoption, lower speed |
+| Bottom right (amber) | Higher adoption, lower speed |
 
 Select **Labels** to show the names of the systems. Hover over a bubble to see its AI adoption, speed, and number of pull requests. Select a bubble to open the Speed tab of that system.
 
@@ -178,11 +178,11 @@ The checkbox **Hide unchanged** is on by default. The list then only shows syste
 
 ### Filtering on system name
 
-Type part of a system name in **Match text** at the name column. The list then only shows systems whose name contains that text, ignoring upper and lower case. Every matching system gets a thick outline in the speed landscape, drawn on top of the other bubbles. Select a row to outline its bubble, and select it again to remove the outline. Matching systems that **Hide unchanged** hides are still outlined, but a system that has no bubble cannot be outlined. The text and the selected row stay when you change the period. The same behavior is described for the Dashboard tab under [Filtering on system name](dashboard.md#filtering-on-system-name).
+Type part of a system name in **Match text** at the name column. The list then only shows systems whose name contains that text, ignoring upper and lower case. Every matching system gets a thick outline in the speed landscape, drawn on top of the other bubbles. Select a row to outline its bubble, and select it again to remove the outline. Matching systems that **Hide unchanged** hides are still outlined, but a system that has no bubble cannot be outlined. The text and the selected row stay when you change the period. The same behavior is described for the Overview tab under [Filtering on system name](dashboard.md#filtering-on-system-name).
 
 ### Sorting
 
-The list opens sorted on the size of the change, largest change first. Select a column header to sort on that column. The sort order works as on the Dashboard tab, see [Sorting](dashboard.md#sorting). Systems without a value always come last.
+The list opens sorted on the size of the change, largest change first. Select a column header to sort on that column. The sort order works as on the Overview tab, see [Sorting](dashboard.md#sorting). Systems without a value always come last.
 
 <img src="../images/axis-dashboard/speed/systems-sorted.png" width="900" />
 

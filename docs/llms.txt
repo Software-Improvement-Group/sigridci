@@ -82,7 +82,7 @@
 - [Introduction](https://docs.sigrid-says.com/axis-dashboard/)
 - [The tabs of Axis Dashboard](https://docs.sigrid-says.com/axis-dashboard/overview.html)
 - [Navigating Axis Dashboard](https://docs.sigrid-says.com/axis-dashboard/navigating.html)
-- [The Dashboard tab](https://docs.sigrid-says.com/axis-dashboard/dashboard.html)
+- [The Overview tab](https://docs.sigrid-says.com/axis-dashboard/dashboard.html)
 - [The AI Adoption tab](https://docs.sigrid-says.com/axis-dashboard/ai-adoption.html)
 - [The Speed tab](https://docs.sigrid-says.com/axis-dashboard/speed.html)
 - [The Output Quality tab](https://docs.sigrid-says.com/axis-dashboard/output-quality.html)

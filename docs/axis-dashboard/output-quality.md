@@ -23,7 +23,7 @@ Use the tiles to find out:
 _How high is the quality of the code we delivered in the period, how does it compare with the market, and is it getting better or worse?_
 {: .faq }
 
-The top tile shows the overall quality. Below it, one tile each shows maintainability, security, and reliability, and a tile for architecture that is not available yet. [The Dashboard tab](dashboard.md#2-key-metrics) explains what every tile consists of: the status, the question, the info icon, the metric with its marker on a colored bar, and the tick for the previous period. This section only explains what is specific to this tab.
+The top tile shows the overall quality. Below it, one tile each shows maintainability, security, and reliability, and a tile for architecture that is not available yet. [The Overview tab](dashboard.md#2-key-metrics) explains what every tile consists of: the status, the question, the info icon, the metric with its marker on a colored bar, and the tick for the previous period. This section only explains what is specific to this tab.
 
 <img src="../images/axis-dashboard/output-quality/top-tile.png" width="900" />
 
@@ -80,18 +80,18 @@ The card *How are the quality scores trending?* shows one line per quality, and 
 <img src="../images/axis-dashboard/output-quality/trend.png" width="788" />
 
 * **Lines:** maintainability (blue), security (red), reliability (green), and the overall quality index (yellow, drawn on top). The value at the end of each line is the latest score.
-* **Vertical axis:** the score, from 0 to 100.
+* **Vertical axis:** the score, from 0 to 100. The lines are drawn a few pixels apart, so that qualities with the same score, such as security and reliability at 100, do not hide each other. The values themselves are exact.
 * **Blue band:** the market average range, from a score of 35 to 65.
 * **Bar under the time axis:** the selected period. For **All** it covers the whole axis.
 * **Smoothing:** **4-week rolling** shows for each week the score of that week and the three weeks before it. It is the default. **Weekly** shows the score of each week on its own, which is more erratic.
 
-Hover over the chart to see, for the selected week and per quality, the score and the measured value: the star rating for maintainability, and the findings per KLOC for security and reliability.
+Hover over the chart to see, per quality, the score and the measured value: the star rating for maintainability, and the findings per KLOC for security and reliability. With **4-week rolling** these are the values of the 4 weeks ending in the selected week, with **Weekly** those of the selected week itself.
 
 <img src="../images/axis-dashboard/output-quality/trend-hover.png" width="788" />
 
 The 4-week score is the score of the total of those 4 weeks: all new findings over all changed code. It is not the average of the weekly scores.
 
-A week without an analysis of changed code has no score, so the line breaks. It is never drawn as zero, because a score of 0 means *worst in the benchmark*. A 4-week point with hardly any analyzed code change and no findings has no score either.
+A week without an analysis of changed code has no score. It is never drawn as zero, because a score of 0 means *worst in the benchmark*. The line stops before such a week, and a dotted line joins the last score before the gap to the first score after it. Nothing is drawn before the first score. A 4-week point with hardly any analyzed code change and no findings has no score either.
 {: .attention }
 
 When a [portfolio filter](definitions.md#portfolio-filter) of *Not measured* or *Inactive* is on, the card says that there are no systems with sufficient measurements to display a trend line.
@@ -143,10 +143,10 @@ The dashed dividers split the chart in four quadrants of equal size, at the midd
 
 | Quadrant | Meaning |
 |---|---|
-| Top left (blue) | Little code change, high quality |
-| Top right (green) | Much code change, high quality |
-| Bottom left (rose) | Little code change, low quality |
-| Bottom right (amber) | Much code change, low quality |
+| Top left (blue) | Lower code change, higher quality |
+| Top right (green) | Higher code change, higher quality |
+| Bottom left (rose) | Lower code change, lower quality |
+| Bottom right (amber) | Higher code change, lower quality |
 
 Select **Labels** to show the names of the systems. Hover over a bubble to see the system, its quality, its code change per 4 weeks, and its volume. Select a bubble to open the system.
 
@@ -192,7 +192,7 @@ The list contains the systems that are not inactive and have an overall score in
 * **Change:** the difference between the score and the score in the previous period, written in %, with an arrow. The change is calculated over the qualities that have a score in both periods, so a quality that is measured for the first time does not count as an improvement. A system without code change in the previous period has no change. With the period **All** no system has a change.
 * **Maintainability**, **Security**, and **Reliability:** the score of each quality for the period, in the color of its zone. A quality that your portfolio has no measurements for has no column. A dash means the system has no score for that quality.
 * **Code change (KLOC per 4 weeks):** the average number of lines touched per 4 weeks, in thousands of lines. It is also the horizontal position in the landscape.
-* **Signal:** the quadrant of the landscape the system is in, for example *low change, high quality*.
+* **Signal:** the quadrant of the landscape the system is in, for example *lower change, higher quality*.
 
 The list opens sorted on the size of the change.
 
@@ -212,7 +212,7 @@ Type part of a system name in **Match text** at the name column, and the list on
 
 ### Sorting
 
-Sorting works as on the [Dashboard tab](dashboard.md#sorting): select a column header to sort on that column. Systems without a value always come last.
+Sorting works as on the [Overview tab](dashboard.md#sorting): select a column header to sort on that column. Systems without a value always come last.
 
 ## 6\. One system
 
