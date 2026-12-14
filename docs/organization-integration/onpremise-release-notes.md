@@ -15,6 +15,16 @@ For a complete overview of all Sigrid changes, refer to the [general release not
 
 The Helm chart is published under the name `sigrid-stack`.
 
+### Release 1.0.20261204
+
+**Improved:** Security analysis in Sigrid-Multi-Analyzer is faster. It now uses incremental analysis by default, so it only analyzes what changed since the previous analysis. The incremental speed-up starts from the second analysis with this release: a reference to the results needs to be stored first for next analyses to build on.
+
+<details markdown="1">
+<summary>Details</summary>
+
+**Actions:** Update the Sigrid Helm chart, Sigrid deployment images, and Sigrid-Multi-Analyzer image. No configuration changes required.
+</details>
+
 ### Release 1.0.20261120
 
 **Security:** This release addresses the upstream nginx vulnerabilities known as "NGINX2Root" (CVE-2026-123007 and related CVEs) in the two places where Sigrid uses nginx:

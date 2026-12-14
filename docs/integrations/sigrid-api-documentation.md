@@ -1091,7 +1091,7 @@ For advanced reporting use cases, you can combine the information from this end 
 
 ### Removing subsystems
 
-The Sigrid CI script only adds subsystems, they will never disappear by themselves. If you want to remove a subsystem, users with the administrator or maintainer role can do so via the API.
+The Sigrid CI script only adds subsystems, they will never disappear by themselves. If you want to remove a subsystem, users with the administrator role can do so via the API, as can users with the owner role for the systems in their scope.
 
 ```
 POST https://sigrid-says.com/rest/inboundresults/sig/{customer}/{system}/ci/subsystems:batch-delete/v1
@@ -1279,7 +1279,7 @@ Successful response format of this request would look like the following, with t
 
 ### Managing system group permissions
 
-In Sigrid, access to systems is managed through system groups. Your systems are organized in a tree, and every node in that tree is a system group, with a `type` of `PORTFOLIO`, `SUBGROUP` or `SYSTEM`. You give access by granting a user or an authorization group a role (`OWNER`, `CONTRIBUTOR` or `VIEWER`) on a system group, and the role also applies to everything below it. If you are new to this, read [what system groups are and how roles work](../organization-integration/usermanagement.md#system-groups) first.
+In Sigrid, access to systems is managed through system groups. Your systems are organized in a tree, and every node in that tree is a system group, with a `type` of `PORTFOLIO`, `SUBGROUP` or `SYSTEM`. You give access by granting a user or an authorization group a role (`OWNER`, `CONTRIBUTOR` or `VIEWER`) on a system group, and the role also applies to everything below it. If you are new to this, read [what system groups are](../organization-integration/system-groups.md) and [how roles work](../organization-integration/system-groups-access.md) first.
 
 These endpoints replace the deprecated `PUT .../users/{userID}/permissions` and `PUT .../groups/{groupID}/permissions` endpoints. They do not work the same way, so you cannot simply swap one for the other. The deprecated endpoints _replace_ the complete list of systems a user or group has access to. The system group endpoints _grant_ or _revoke_ a role on one system group at a time.
 
@@ -1445,6 +1445,24 @@ $ curl 'https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgr
   -H 'Authorization: Bearer {SIGRID_PERSONAL_TOKEN}' \
   -d '[ "d987c69d-464f-4276-bea8-5780cc782b97" ]'
 ```
+
+### Retrieving your capabilities on a system
+
+You can retrieve what the owner of the authentication token is allowed to do on a system. Integrations such as the IDE plugins use this to hide actions that the user is not allowed to perform. For example, users with the `VIEWER` role cannot edit findings.
+
+- `GET https://sigrid-says.com/rest/auth/api/user-capabilities/{customer}/{system}`: Returns the capabilities of the token owner on a system
+
+```json
+{ "role": "VIEWER" }
+```
+
+The `role` field is one of `OWNER`, `CONTRIBUTOR` or `VIEWER`. Customer administrators have access to everything, so for them the response contains `isAdmin` instead of a role:
+
+```json
+{ "isAdmin": true }
+```
+
+If you do not have access to the system, the endpoint returns HTTP status 403.
 
 ## Contact and support
 
