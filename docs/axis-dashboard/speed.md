@@ -40,7 +40,7 @@ Use the tiles to find out:
 _How fast did we deliver in the period, how does that compare with the market and with the period before, and how much activity is behind it?_
 {: .faq }
 
-The Speed tab shows four tiles. They have the same elements as the tiles of the Dashboard tab, described under [Key metrics](dashboard.md#2-key-metrics).
+The Speed tab shows four tiles. They have the same elements as the tiles of the Overview tab, described under [Key metrics](dashboard.md#2-key-metrics).
 
 <img src="../images/axis-dashboard/speed/tiles.png" width="900" />
 
@@ -136,12 +136,12 @@ The axes run from 0 to the highest value of the systems you see, plus a margin. 
 
 | Quadrant | Meaning |
 |---|---|
-| Top left (blue) | Low adoption, high speed |
-| Top right (green) | High adoption, high speed |
-| Bottom left (rose) | Low adoption, low speed |
-| Bottom right (amber) | High adoption, low speed |
+| Top left (blue) | Lower adoption, higher speed |
+| Top right (green) | Higher adoption, higher speed |
+| Bottom left (rose) | Lower adoption, lower speed |
+| Bottom right (amber) | Higher adoption, lower speed |
 
-Select **Labels** to show the names of the systems. Hover over a bubble to see its AI adoption, speed, and number of pull requests. Select a bubble to open the Speed tab of that system.
+Select **Labels** to show the names of the systems. Hover over a bubble to see its AI adoption, speed, and number of pull requests. Select a bubble to open the [System Overview](system-overview.md) of that system at its speed.
 
 <img src="../images/axis-dashboard/speed/bubble-hover.png" width="900" />
 
@@ -178,11 +178,11 @@ The checkbox **Hide unchanged** is on by default. The list then only shows syste
 
 ### Filtering on system name
 
-Type part of a system name in **Match text** at the name column. The list then only shows systems whose name contains that text, ignoring upper and lower case. Every matching system gets a thick outline in the speed landscape, drawn on top of the other bubbles. Select a row to outline its bubble, and select it again to remove the outline. Matching systems that **Hide unchanged** hides are still outlined, but a system that has no bubble cannot be outlined. The text and the selected row stay when you change the period. The same behavior is described for the Dashboard tab under [Filtering on system name](dashboard.md#filtering-on-system-name).
+Type part of a system name in **Match text** at the name column. The list then only shows systems whose name contains that text, ignoring upper and lower case. Every matching system gets a thick outline in the speed landscape, drawn on top of the other bubbles. Select a row to outline its bubble, and select it again to remove the outline. Matching systems that **Hide unchanged** hides are still outlined, but a system that has no bubble cannot be outlined. The text and the selected row stay when you change the period. The same behavior is described for the Overview tab under [Filtering on system name](dashboard.md#filtering-on-system-name).
 
 ### Sorting
 
-The list opens sorted on the size of the change, largest change first. Select a column header to sort on that column. The sort order works as on the Dashboard tab, see [Sorting](dashboard.md#sorting). Systems without a value always come last.
+The list opens sorted on the size of the change, largest change first. Select a column header to sort on that column. The sort order works as on the Overview tab, see [Sorting](dashboard.md#sorting). Systems without a value always come last.
 
 <img src="../images/axis-dashboard/speed/systems-sorted.png" width="900" />
 
@@ -192,13 +192,11 @@ Use the page of a system to find out:
 _How fast does this system deliver, and how did that develop?_
 {: .faq }
 
-Select a system name in the list, or a bubble in the landscape, to see the Speed tab for that system only. See [Looking at one system](navigating.md#3-looking-at-one-system). The page then has one block, **System properties**, with the four tiles and the trend. The system uses its own pull requests and its own developers. The donut, the landscape, and the list are not shown, and there is no portfolio filter.
-
-<img src="../images/axis-dashboard/speed/system.png" width="900" />
+Select a system name in the list, or a bubble in the landscape, to open the [System Overview](system-overview.md) of that system. It opens at the card [What changed in speed](system-overview.md#what-changed-in-speed), which shows the speed of the system, its pull requests, and its developers, with the same *Developers: all | core* switch. The system uses its own pull requests and its own developers. There is no portfolio filter at a system. See [Looking at one system](navigating.md#3-looking-at-one-system).
 
 ### When Speed is not available
 
-Speed needs pull request and developer data, which Sigrid retrieves when developer activity is enabled for [Architecture Quality](../capabilities/architecture-quality.md). When your organization does not have it, the Speed tab shows a notice instead of the metrics. When a system has no pull request data in the period, its tile says *No pull request data* for that period. Select a longer period to include more weeks.
+Speed needs pull request and developer data, which Sigrid retrieves when developer activity is enabled for [Architecture Quality](../capabilities/architecture-quality.md). When your organization does not have it, the Speed tab shows a notice instead of the metrics. When a system has no pull request data in the period, the System Overview says *No pull request data for this system available*. Select a longer period to include more weeks.
 
 ## Contact and support
 

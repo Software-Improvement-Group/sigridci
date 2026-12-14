@@ -1,6 +1,6 @@
-# The Dashboard tab
+# The Overview tab
 
-The Dashboard tab is where you start in Sigrid Axis Dashboard. It summarizes [AI adoption](definitions.md#ai-adoption), [speed](definitions.md#speed), and [output quality](definitions.md#output-quality) of your portfolio in one view, and shows which systems stand out. In short, it answers the following questions:
+The Overview tab is where you start in Sigrid Axis Dashboard. It summarizes [AI adoption](definitions.md#ai-adoption), [speed](definitions.md#speed), and [output quality](definitions.md#output-quality) of your portfolio in one view, and shows which systems stand out. In short, it answers the following questions:
 
 1. Where does our portfolio stand on AI adoption, speed, and output quality?
 2. Is that getting better or worse compared with before?
@@ -18,7 +18,7 @@ These questions are answered in subsequent sections of the page:
 <img src="../images/axis-dashboard/dashboard/page.png" width="1000" />
 
 
-The following sections explain how to use and interpret the elements of the Dashboard tab.
+The following sections explain how to use and interpret the elements of the Overview tab.
 
 ## 1\. Portfolio summary
 
@@ -133,7 +133,7 @@ The dashed dividers split the chart in four quadrants. The horizontal divider is
 | Bottom left (rose) | Lower speed, lower quality |
 | Bottom right (amber) | Higher speed, lower quality |
 
-Select **Labels** to show the names of the systems. Hover over a bubble to see the metrics of the system.
+Select **Labels** to show the names of the systems. Hover over a bubble to see the metrics of the system. Select a bubble to open the [System Overview](system-overview.md) of that system.
 
 <img src="../images/axis-dashboard/dashboard/bubble-hover.png" width="900" />
 

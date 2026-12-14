@@ -22,7 +22,7 @@ Use the tiles to find out:
 _How much of the new code of my portfolio is AI-generated, how many systems use AI coding, and how does that compare with the period before?_
 {: .faq }
 
-The tiles have the same elements as the tiles of the Dashboard tab: a status, the question with its period, an info icon, a value, and the value of the period before. See [The Dashboard tab](dashboard.md#2-key-metrics) for what each element means. Below is what is specific to this tab.
+The tiles have the same elements as the tiles of the Overview tab: a status, the question with its period, an info icon, a value, and the value of the period before. See [The Overview tab](dashboard.md#2-key-metrics) for what each element means. Below is what is specific to this tab.
 
 ### AI adoption
 
@@ -181,14 +181,7 @@ Use the page of a system to find out:
 _How much of the code of this system is AI-generated, and how did that develop?_
 {: .faq }
 
-Select a system name in the list, or a bubble in the landscape, to open the AI Adoption tab for that system. [Navigating Axis Dashboard](navigating.md#3-looking-at-one-system) explains how to move between a system and the portfolio. A system page shows:
-
-* **The top tile:** AI adoption of the system, with its stage and its change.
-* **Adoption stage:** the stage of the system, with its range and its signal in the info icon.
-* **Code changes:** the amount of new and changed code of the system.
-* **The trend** of the system.
-
-<img src="../images/axis-dashboard/ai-adoption/system-scope.png" width="900" />
+Select a system name in the list, or a bubble in the landscape, to open the [System Overview](system-overview.md) of that system. It opens at the card [What changed in AI adoption](system-overview.md#what-changed-in-ai-adoption), which shows AI adoption of the system, its AI-generated code and its new and changed code. [Navigating Axis Dashboard](navigating.md#3-looking-at-one-system) explains how to move between a system and the portfolio.
 
 The systems adopting AI, the AI code footprint, the stages chart, the landscape, and the list are only available for the portfolio. A portfolio filter does not apply to a system.
 
@@ -196,7 +189,7 @@ The systems adopting AI, the AI code footprint, the stages chart, the landscape,
 
 If your organization is not licensed for AI adoption data, the tab shows a notice instead of the metrics: *AI adoption data is not part of your licence, so it is not shown.* A portfolio or system for which Sigrid has no AI adoption data shows *Adoption data unavailable*.
 
-Weeks in which no new or changed code was analyzed leave a gap in the trend, and systems without such code in the period have no stage. Use the [Data availability](dashboard.md#5-data-availability) section of the Dashboard tab to see how many systems have AI-generated code detected.
+Weeks in which no new or changed code was analyzed leave a gap in the trend, and systems without such code in the period have no stage. Use the [Data availability](dashboard.md#5-data-availability) section of the Overview tab to see how many systems have AI-generated code detected.
 
 ## Contact and support
 
