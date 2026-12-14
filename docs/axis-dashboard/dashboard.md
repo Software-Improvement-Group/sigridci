@@ -133,7 +133,7 @@ The dashed dividers split the chart in four quadrants. The horizontal divider is
 | Bottom left (rose) | Lower speed, lower quality |
 | Bottom right (amber) | Higher speed, lower quality |
 
-Select **Labels** to show the names of the systems. Hover over a bubble to see the metrics of the system.
+Select **Labels** to show the names of the systems. Hover over a bubble to see the metrics of the system. Select a bubble to open the [System Overview](system-overview.md) of that system.
 
 <img src="../images/axis-dashboard/dashboard/bubble-hover.png" width="900" />
 

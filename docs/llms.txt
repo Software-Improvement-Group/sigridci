@@ -82,6 +82,7 @@
 - [The AI Adoption tab](https://docs.sigrid-says.com/axis-dashboard/ai-adoption.html)
 - [The Speed tab](https://docs.sigrid-says.com/axis-dashboard/speed.html)
 - [The Output Quality tab](https://docs.sigrid-says.com/axis-dashboard/output-quality.html)
+- [The System Overview page](https://docs.sigrid-says.com/axis-dashboard/system-overview.html)
 - [Axis Dashboard definitions](https://docs.sigrid-says.com/axis-dashboard/definitions.html)
 
 ## Sigrid Axis: Agents

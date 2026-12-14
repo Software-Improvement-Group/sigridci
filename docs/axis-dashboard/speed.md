@@ -141,7 +141,7 @@ The axes run from 0 to the highest value of the systems you see, plus a margin. 
 | Bottom left (rose) | Lower adoption, lower speed |
 | Bottom right (amber) | Higher adoption, lower speed |
 
-Select **Labels** to show the names of the systems. Hover over a bubble to see its AI adoption, speed, and number of pull requests. Select a bubble to open the Speed tab of that system.
+Select **Labels** to show the names of the systems. Hover over a bubble to see its AI adoption, speed, and number of pull requests. Select a bubble to open the [System Overview](system-overview.md) of that system at its speed.
 
 <img src="../images/axis-dashboard/speed/bubble-hover.png" width="900" />
 
@@ -192,13 +192,11 @@ Use the page of a system to find out:
 _How fast does this system deliver, and how did that develop?_
 {: .faq }
 
-Select a system name in the list, or a bubble in the landscape, to see the Speed tab for that system only. See [Looking at one system](navigating.md#3-looking-at-one-system). The page then has one block, **System properties**, with the four tiles and the trend. The system uses its own pull requests and its own developers. The donut, the landscape, and the list are not shown, and there is no portfolio filter.
-
-<img src="../images/axis-dashboard/speed/system.png" width="900" />
+Select a system name in the list, or a bubble in the landscape, to open the [System Overview](system-overview.md) of that system. It opens at the card [What changed in speed](system-overview.md#what-changed-in-speed), which shows the speed of the system, its pull requests, and its developers, with the same *Developers: all | core* switch. The system uses its own pull requests and its own developers. There is no portfolio filter at a system. See [Looking at one system](navigating.md#3-looking-at-one-system).
 
 ### When Speed is not available
 
-Speed needs pull request and developer data, which Sigrid retrieves when developer activity is enabled for [Architecture Quality](../capabilities/architecture-quality.md). When your organization does not have it, the Speed tab shows a notice instead of the metrics. When a system has no pull request data in the period, its tile says *No pull request data* for that period. Select a longer period to include more weeks.
+Speed needs pull request and developer data, which Sigrid retrieves when developer activity is enabled for [Architecture Quality](../capabilities/architecture-quality.md). When your organization does not have it, the Speed tab shows a notice instead of the metrics. When a system has no pull request data in the period, the System Overview says *No pull request data for this system available*. Select a longer period to include more weeks.
 
 ## Contact and support
 

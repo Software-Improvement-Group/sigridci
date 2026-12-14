@@ -42,19 +42,14 @@ The [speed](definitions.md#speed) of a filtered group of systems cannot be compa
 
 ## 3\. Looking at one system
 
-Select a system name in a list, or a bubble in a chart, to see the same metrics for that system only. The page then shows:
+Select a system name in a list, or a bubble in a chart, to open the [System Overview](system-overview.md) of that system. It shows the same metrics as the Overview tab for that system only, and what lies behind every change. The top bar then shows:
 
-<img src="../images/axis-dashboard/navigating/system-topbar.png" width="1000" />
+<img src="../images/axis-dashboard/system-overview/breadcrumb-from.png" width="1000" />
 
-* **Breadcrumb:** the portfolio name, followed by the system name.
-* **Back to portfolio:** returns to the same tab of the portfolio.
-* **System view:** the tabs available for a system. The Overview tab is not offered, because a system has nothing to compare with.
-* **Period:** works as before.
+* **Breadcrumb:** the portfolio name, the tab you came from (not when you came from the Overview tab), and the system name. Select the portfolio name or the tab name to go back.
+* **Period:** works as before, and is kept when you open a system.
 
-Note that currently you cannot zoom into a single system from the Overview page.
-{: .attention }
-
-A portfolio filter you set on the portfolio does not apply when you open a system, the selected period is kept.
+The tabs are not shown at a system: a system has one page, the System Overview. A portfolio filter you set on the portfolio does not apply when you open a system, so it is cleared.
 
 ## 4\. Sigrid Core
 
