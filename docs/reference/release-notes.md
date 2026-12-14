@@ -3,6 +3,12 @@ Sigrid release notes
 
 SIG uses [continuous delivery](https://en.wikipedia.org/wiki/Continuous_delivery), meaning that every change to Sigrid or the underlying analysis is released once our development pipeline has completed. On average, we release somewhere between 10 and 20 times per day. This page therefore doesn't list every single change, since that would quickly lead to an excessively long list of small changes. Instead, this page lists Sigrid and analysis changes that we consider noteworthy for the typical Sigrid user.
 
+### December 14, 2026
+
+- **Sigrid API:** The API has been extended for the recently-released system groups. You can now [manage system group permissions](../integrations/sigrid-api-documentation.md#managing-system-group-permissions) using the API.
+- **Sigrid API:** Not specifically related to system groups, but we have extended the API with [an end point to obtain your access rights for a system](../integrations/sigrid-api-documentation.md#retrieving-your-capabilities-on-a-system). 
+- **Integrations:** We now provide [migration scripts for migrating to system groups](https://github.com/Software-Improvement-Group/sigrid-integrations/tree/main/user-management). This migration is not a one-size-fits-all, so we intentionally released these migration scripts as open source, so that you can change them based on your specific needs.
+
 ### November 30, 2026
 
 - **System groups:** Access management in Sigrid has moved to system groups. System groups let you organize your systems into a hierarchy that suits you, for example by division and team, or by functional area. Access is managed on these groups and cascades down to the systems and groups below them, which makes access management easier and more consistent. Existing users, roles and systems are migrated by SIG, and current access permissions are retained. See [System groups](../organization-integration/system-groups.md) and [Migrating to system groups](../organization-integration/system-groups-migration.md).
