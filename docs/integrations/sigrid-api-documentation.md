@@ -1446,6 +1446,24 @@ $ curl 'https://sigrid-says.com/rest/auth/api/system-groups/{customer}/{systemgr
   -d '[ "d987c69d-464f-4276-bea8-5780cc782b97" ]'
 ```
 
+### Retrieving your capabilities on a system
+
+You can retrieve what the owner of the authentication token is allowed to do on a system. Integrations such as the IDE plugins use this to hide actions that the user is not allowed to perform. For example, users with the `VIEWER` role cannot edit findings.
+
+- `GET https://sigrid-says.com/rest/auth/api/user-capabilities/{customer}/{system}`: Returns the capabilities of the token owner on a system
+
+```json
+{ "role": "VIEWER" }
+```
+
+The `role` field is one of `OWNER`, `CONTRIBUTOR` or `VIEWER`. Customer administrators have access to everything, so for them the response contains `isAdmin` instead of a role:
+
+```json
+{ "isAdmin": true }
+```
+
+If you do not have access to the system, the endpoint returns HTTP status 403.
+
 ## Contact and support
 
 Feel free to contact [SIG's support team](mailto:support@softwareimprovementgroup.com) for any questions or issues you may have after reading this documentation or when using Sigrid.
