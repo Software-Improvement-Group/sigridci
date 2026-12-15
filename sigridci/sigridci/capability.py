@@ -25,7 +25,7 @@ class Capability:
 
 
 MAINTAINABILITY = Capability("MAINTAINABILITY", "Maintainability", "maintainability", 2, False)
-ARCHITECTURE = Capability("ARCHITECTURE_QUALITY", "Architecture", "architecture", 16, True)
+ARCHITECTURE = Capability("ARCHITECTURE_QUALITY", "Architecture", "architecture", 16, False)
 OPEN_SOURCE_HEALTH = Capability("OPEN_SOURCE_HEALTH", "Open Source Health", "osh", 4, False)
 SECURITY = Capability("SECURITY", "Security", "security", 8, False)
 

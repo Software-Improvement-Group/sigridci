@@ -33,10 +33,22 @@ class ArchitectureMarkdownReportTest(TestCase):
         summary = report.getSummary(feedback, options)
         negative = list(report.getFindings(feedback, options))
 
+        self.assertFalse(report.isObjectiveSuccess(feedback, options))
         self.assertEqual(summary[0].text, "Your changes introduced architecture issues.")
         self.assertEqual(len(negative), 2)
         self.assertEqual(negative[0].title, "Undesirable dependency (Increased)")
         self.assertEqual(negative[1].title, "Cyclic dependency (Introduced)")
+
+    def testCyclicDependencyDoesNotFailObjective(self):
+        options = PublishOptions("aap", "noot", RunMode.FEEDBACK_ONLY, sourceDir="/tmp", feedbackURL="")
+
+        with open(os.path.dirname(__file__) + "/testdata/examplesystem/architecture.json", encoding="utf-8", mode="r") as f:
+            feedback = json.load(f)
+
+        report = ArchitectureMarkdownReport()
+
+        self.assertEqual(len(list(report.getFindings(feedback, options))), 1)
+        self.assertTrue(report.isObjectiveSuccess(feedback, options))
 
     def testFormatDependencyHierarchyShouldExcludeSystem(self):
         with open(os.path.dirname(__file__) + "/testdata/examplesystem/architecture.json", encoding="utf-8", mode="r") as f:

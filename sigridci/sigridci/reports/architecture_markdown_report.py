@@ -81,10 +81,8 @@ class ArchitectureMarkdownReport(MarkdownFragment):
         return os.path.abspath(f"{options.outputDir}/architecture-feedback.md")
 
     def isObjectiveSuccess(self, feedback: dict, options: PublishOptions) -> bool:
-        # We always consider architecture feedback a warning
-        # rather than an error. We don't want to hard-fail
-        # the pipeline like we do for e.g. security findings.
-        return True
+        blocking = [finding for finding in self.getFindings(feedback, options) if finding.severity in ("CRITICAL", "HIGH")]
+        return len(blocking) == 0
 
     def getDependencyFeedback(self, feedback, activity):
         dependencyFeedback = feedback.get("dependencyFeedback", [])
