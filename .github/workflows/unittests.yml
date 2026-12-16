@@ -6,17 +6,23 @@ on:
 jobs:
   unittests:
     name: "Python unit tests"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.9", "3.14"]
     steps:
       - name: "Check out repository"
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: "pip3 install -r test/requirements.txt --user"
+      - name: "Set up Python ${{ matrix.python-version }}"
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: "python3 -m pip install --upgrade pip"
+      - run: "python3 -m pip install --group test"
       - run: "python3 -m unittest"
-      - run: "importchecker sigridci"
       - run: "python3 -m mypy --disallow-incomplete-defs sigridci"
+      - run: "python3 -m ruff check sigridci test"
   feedback_smoketest:
     name: "Sigrid CI on-premise smoke test"
     runs-on: ubuntu-latest

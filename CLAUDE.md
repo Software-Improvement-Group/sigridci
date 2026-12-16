@@ -6,13 +6,14 @@ source code, see [docs/CLAUDE.md](docs/CLAUDE.md) for instructions when working 
 ## Environment setup
 
 - Python 3.9+
-- Install test dependencies: `pip3 install -r test/requirements.txt --user`
+- Install test dependencies: `pip3 install --group test` (requires pip 25.1 or newer)
 
 ## Commands
 
 - Run unit tests: `python3 -m unittest`
   - Run a single test file: `python3 -m unittest test.test_documentation`
 - Run type checks: `python3 -m mypy --disallow-incomplete-defs sigridci`
+- Check for syntax newer than Python 3.9, and for unused imports: `python3 -m ruff check sigridci test`
 
 ## Portability
 
@@ -20,6 +21,8 @@ Sigrid CI is used across a variety of enterprise environments. Some people use t
 run the code natively. This makes portability the top concern:
 
 - Do not update the required Python version. We need to be very conservative to ensure portability.
+  - Python 3.9 support can never be removed, because clients depend on it. This also means the CI pipeline must keep
+    testing on Python 3.9.
 - Do not depend on any external library in production code. Limit yourself to Python's standard library ONLY. 
 - It's OK to depend on libraries in test code.
 

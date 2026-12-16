@@ -12,10 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import inspect
-import os
-import tempfile
-from unittest import TestCase, mock
+from unittest import TestCase
 
 from sigridci.sigridci.publish_options import PublishOptions, RunMode
 from sigridci.sigridci.reports.maintainability_markdown_report import MaintainabilityMarkdownReport

@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import base64
+import io
 import json
 import os
 import urllib.error
@@ -128,7 +129,7 @@ class GerritReportTest(TestCase):
     @patch.dict(os.environ, MOCK_GERRIT_ENV)
     @patch("urllib.request.urlopen")
     def testDoNotExitOnFailingGerritRequest(self, urlopen):
-        urlopen.side_effect = urllib.error.HTTPError("https://gerrit.example.com", 401, "Unauthorized", {}, None)
+        urlopen.side_effect = urllib.error.HTTPError("https://gerrit.example.com", 401, "Unauthorized", {}, io.BytesIO(b""))
 
         gerrit = GerritReport(CombinedMarkdownFeedbackReport({}))
         gerrit.postGerritComment(gerrit.getCredentials(), "Hello")

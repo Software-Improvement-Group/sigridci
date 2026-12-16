@@ -1,0 +1,19 @@
+# This file only holds tooling configuration. Sigrid CI itself has no dependencies, see the portability
+# section in CLAUDE.md. Dependencies are fine in test code.
+
+# These are minimum versions, so every supported Python version installs the newest release it can run.
+[dependency-groups]
+test = [
+    "beautifulsoup4>=4.12",
+    "jsonschema>=4.17",
+    "mypy>=1.10",
+    "pyyaml>=6.0",
+    "ruff>=0.9",
+]
+
+# Only checks for syntax newer than the oldest Python version we support, and for unused imports.
+[tool.ruff]
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E9", "F401"]

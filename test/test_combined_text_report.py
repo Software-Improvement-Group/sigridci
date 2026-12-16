@@ -17,7 +17,7 @@ import json
 from io import StringIO
 from unittest import TestCase
 
-from sigridci.sigridci.capability import Capability, ALL_CAPABILITIES
+from sigridci.sigridci.capability import ALL_CAPABILITIES
 from sigridci.sigridci.publish_options import PublishOptions, RunMode
 from sigridci.sigridci.reports.combined_markdown_feedback_report import CombinedMarkdownFeedbackReport
 from sigridci.sigridci.reports.combined_text_report import CombinedTextReport

@@ -19,12 +19,9 @@ import os
 import tempfile
 from unittest import TestCase
 
-from sigridci.sigridci.capability import MAINTAINABILITY, OPEN_SOURCE_HEALTH, SECURITY
+from sigridci.sigridci.capability import OPEN_SOURCE_HEALTH
 from sigridci.sigridci.feedback_provider import FeedbackProvider
-from sigridci.sigridci.publish_options import PublishOptions, RunMode, Capability
-from sigridci.sigridci.reports.maintainability_markdown_report import MaintainabilityMarkdownReport
-from sigridci.sigridci.reports.osh_markdown_report import OpenSourceHealthMarkdownReport
-from sigridci.sigridci.reports.security_markdown_report import SecurityMarkdownReport
+from sigridci.sigridci.publish_options import PublishOptions, RunMode
 
 
 class FeedbackProviderTest(TestCase):
