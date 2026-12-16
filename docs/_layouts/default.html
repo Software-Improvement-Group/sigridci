@@ -41,15 +41,11 @@
 
             <div class="content{% if page.stickyBanner %} hasStickyBanner{% endif %}">
             {% if page.stickyBanner %}
-            <div class="announcementArea">{% include announcement.html %}</div>
+            <div class="announcementArea"></div>
             <div class="stickyBanner">{{ page.stickyBanner }}</div>
             {% endif %}
 
             <article>
-                {% unless page.stickyBanner %}
-                {% include announcement.html %}
-                {% endunless %}
-            
                 {{ content }}
 
                 <div class="footer">
@@ -70,7 +66,8 @@
             {% include section-links.js %}
             {% include tables.js %}
             {% include stats.js %}
-                        docsearch({
+
+            docsearch({
                 container: "#docsearch",
                 appId: "19YBXPNK1F",
                 apiKey: "b8d1705a0909515fb80af13bd77f8a70",
