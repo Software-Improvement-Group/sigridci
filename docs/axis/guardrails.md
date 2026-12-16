@@ -40,6 +40,8 @@ The recommended way to run the quality gate is the [Axis CLI](https://www.npmjs.
 The CLI was added in December 2026. It needs Node.js 22.12 or later, git, and your [Sigrid token](../organization-integration/authentication-tokens.md) in the `SIGRID_TOKEN` environment variable. It reads your customer and system from the [Sigrid profile](configuration.md#the-sigrid-profile).
 {: .attention }
 
+For a detailed usage guide, see the [Axis CLI documentation](https://www.npmjs.com/package/@softwareimprovementgroup/axis-cli).
+
 If you don't want to use the CLI, the agent can run the same check with the [`guardrails_quality_check`](tools.md#guardrails) MCP tool instead. The instructions below cover both.
 
 ### Claude Code
