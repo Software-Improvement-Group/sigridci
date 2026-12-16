@@ -9,7 +9,7 @@ Guardrails is the Sigrid Axis capability that stops an AI coding agent from intr
 
 Guardrails runs two checks:
 
-- **The quality gate** checks each file the agent changed for maintainability and security, before it reports a task done, with the [`guardrails_quality_check`](tools.md#guardrails) MCP tool.
+- **The quality gate** checks each file the agent changed for maintainability and security, before it reports a task done, with the [Axis CLI](#run-the-quality-gate-with-the-axis-cli) or the [`guardrails_quality_check`](tools.md#guardrails) MCP tool.
 - **The architecture drift check** checks the whole change for new dependencies, cycles, and bypassed facades, before you push, with the [`architecture-drift`](skills.md#architecture-drift) skill.
 
 Each check runs on a standing instruction, which you [set up](#set-up-the-quality-gate) once. The quality gate works on uncommitted code in systems not yet published to Sigrid. The drift check needs a published system, because it compares your diff with Sigrid Core's dependency graph.
@@ -31,17 +31,30 @@ The architecture drift check supports every technology marked with "Architecture
 
 ## Set up the quality gate
 
-Connecting the MCP server is half the setup. The agent does not call the tool unless something tells it to, so the other half is a standing instruction that it runs at a fixed point in every task.
+Connecting the MCP server is half the setup. The agent does not run the check unless something tells it to, so the quality gate needs a standing instruction that it runs at a fixed point in every task.
+
+### Run the quality gate with the Axis CLI
+
+The recommended way to run the quality gate is the [Axis CLI](https://www.npmjs.com/package/@softwareimprovementgroup/axis-cli). It is faster and more token efficient than the MCP tool.
+
+The CLI was added in December 2026. It needs Node.js 22.12 or later, git, and your [Sigrid token](../organization-integration/authentication-tokens.md) in the `SIGRID_TOKEN` environment variable. It reads your customer and system from the [Sigrid profile](configuration.md#the-sigrid-profile).
+{: .attention }
+
+If you don't want to use the CLI, the agent can run the same check with the [`guardrails_quality_check`](tools.md#guardrails) MCP tool instead. The instructions below cover both.
 
 ### Claude Code
 
-Install the [Claude Code plugin](installation.md#install-the-claude-code-plugin). Its `UserPromptSubmit` hook adds the instruction below to every prompt you send, so for the quality gate there is nothing to add yourself. The hook is on by default. To turn it off, see [plugin options](configuration.md#plugin-options).
+Install the [Claude Code plugin](installation.md#install-the-claude-code-plugin). Its `UserPromptSubmit` hook adds the instruction below to every prompt you send, so for the quality gate there is nothing to add yourself. The hook is on by default. The **Run guardrails with the Axis CLI** option chooses between the CLI and the MCP tool. See [plugin options](configuration.md#plugin-options).
 
 ### Other tools
 
 Put the instruction in `AGENTS.md` at the root of your repository, so it applies to every session without you asking. Cursor, GitHub Copilot, Devin, and most other agentic tools read that file. It is the same text the Claude Code hook adds: three **code principles**, and a **quality gate** to pass before reporting a task done:
 
 {% include axis/quality-gate-prompt.md %}
+
+If you don't want to use the CLI, use this version, which runs the MCP tool:
+
+{% include axis/quality-gate-prompt.md mcp=true %}
 
 The quality gate applies the [Boy Scout Rule](https://www.oreilly.com/library/view/97-things-every/9780596809515/ch08.html): leave each file you touch cleaner than you found it.
 

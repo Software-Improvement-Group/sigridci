@@ -85,10 +85,12 @@ The skills that plan work write their plan to `.sigrid/handovers/`, next to the 
 
 ## Plugin options
 
-The Claude Code plugin has a `UserPromptSubmit` hook that adds a short nudge to every prompt you send. It has two options, both on by default:
+The Claude Code plugin has a `UserPromptSubmit` hook that adds a short nudge to every prompt you send. It has these options:
 
 **Nudge to run guardrails** gives the agent three code principles, and tells it to run the Guardrails check on the production code it changed before it reports a task done, then fix what it finds. It adds the text shown in [add the Guardrails instruction](installation.md#4-add-the-guardrails-instruction). Turn it off and the agent stops running Guardrails on its own, unless you put that text in `CLAUDE.md`.
 
+**Run guardrails with the Axis CLI** has the agent run the check with the [Axis CLI](guardrails.md#run-the-quality-gate-with-the-axis-cli), which is recommended, instead of the MCP tool. The install dialog asks for it. If you installed the plugin before this option existed, Claude asks the first time it runs the check. If the CLI can't run, for example because `SIGRID_TOKEN` isn't set, the agent falls back to the MCP tool.
+
 **Nudge to use architecture-explorer** points the agent to the `architecture-explorer` agent instead of the generic Explore subagent for questions about code structure.
 
-To turn one off, run `/plugin`, open **Installed**, select **axis**, and choose **Configure options**. Other agentic tools have no equivalent of this hook, so on those you [add the instruction yourself](installation.md#4-add-the-guardrails-instruction).
+Both nudges are on by default. To change an option, run `/plugin`, open **Installed**, select **axis**, and choose **Configure options**. Other agentic tools have no equivalent of this hook, so on those you [add the instruction yourself](installation.md#4-add-the-guardrails-instruction).
