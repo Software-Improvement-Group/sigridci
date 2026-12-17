@@ -15,6 +15,16 @@ For a complete overview of all Sigrid changes, refer to the [general release not
 
 The Helm chart is published under the name `sigrid-stack`.
 
+### Release 1.0.20261217
+
+**Action required:** This release adds two secrets that Sigrid APIs use to call each other: `authapi-calling-sigridapi` and `mcp-calling-sigridapi`. Create both before you update, and set `create: false` for both. See [(E.3) Create the Secrets for Communication Between Sigrid APIs](onpremise-kubernetes.md#e3-create-the-secrets-for-communication-between-sigrid-apis).
+
+<details markdown="1">
+<summary>Details</summary>
+
+**Actions:** Create both secrets in the Sigrid namespace, set `create: false` for both under `sigrid-api.config`, then update the Sigrid Helm chart, Sigrid deployment images, and Sigrid-Multi-Analyzer image.
+</details>
+
 ### Release 1.0.20261204
 
 **Improved:** Security analysis in Sigrid-Multi-Analyzer is faster. It now uses incremental analysis by default, so it only analyzes what changed since the previous analysis. The incremental speed-up starts from the second analysis with this release: a reference to the results needs to be stored first for next analyses to build on.

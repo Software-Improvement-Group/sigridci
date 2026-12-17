@@ -408,6 +408,35 @@ inbound-api:
 ```
 {% endraw %}
 
+### (E.3) Create the Secrets for Communication Between Sigrid APIs
+
+Sigrid APIs call each other with two secrets. Create both in the Sigrid namespace before you install or upgrade, either with `kubectl` or by syncing them from your secret manager with an external secret operator. Each has one key, `secret`, holding a random value:
+- `authapi-calling-sigridapi`: used by auth-api and sigrid-api.
+- `mcp-calling-sigridapi`: used by the MCP server and sigrid-api. It is required even if MCP is disabled.
+
+```bash
+kubectl create secret generic authapi-calling-sigridapi -n sigrid --from-literal=secret="$(openssl rand -hex 32)"
+kubectl create secret generic mcp-calling-sigridapi -n sigrid --from-literal=secret="$(openssl rand -hex 32)"
+```
+
+Then turn off chart creation for both:
+
+{% raw %}
+```yaml
+sigrid-api:
+  config:
+    authapi-calling-sigridapi:
+      create: false
+    mcp-calling-sigridapi:
+      create: false
+```
+{% endraw %}
+
+Leaving `create` at `true` creates empty secrets, which breaks communication between the APIs.
+{: .warning }
+
+Changing a value does not restart the pods. Afterwards, restart the sigrid-api, auth-api and MCP (if enabled) deployments, for example with `kubectl rollout restart deployment -n sigrid <deployment-name>`.
+
 ## (F) Access to an S3-compatible object store
 
 Sigrid uses an S3-compatible object store to transfer analysis results from CI/CD jobs to Sigrid.
