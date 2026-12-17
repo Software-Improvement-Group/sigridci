@@ -45,7 +45,7 @@ After you have created the token it will be shown in the user settings page, tog
 ### Revoke, expiry and permissions
 
 - **Revoke:** the list of tokens on your user settings page contains a [Revoke] button that immediately revokes the token's access to Sigrid.
-- **Expiry:** unless you chose another date or cleared it when creating the token, tokens expire automatically after one year. A month before the expiration date, you as the creator will get multiple notification emails asking you to create a new token. If your token has expired, create a new one.
+- **Expiry:** unless you chose another date or cleared it when creating the token, tokens expire automatically after one year. Before the expiration date, you as the creator will get multiple notification emails asking you to create a new token. If your token has expired, create a new one.
 - **Permissions:** the systems your token can access are inherited from your Sigrid account's permissions, which are configured through your [roles on system groups](system-groups-access.md). If your access changes, so does the access of your token.
 - **Onboarding new systems:** every Sigrid user is able to on-board new systems. However, you might need to ask your administrator for the right permissions to access "your" system's analysis results in Sigrid itself.
 
