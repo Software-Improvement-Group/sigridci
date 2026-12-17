@@ -10,7 +10,7 @@ Using Sigrid CI or the Sigrid API requires an *authentication token*. Sigrid has
 | Access | The access of that user, as configured through their roles in system groups | The group it was created for. Tokens have associated roles, so the exact permissions depend on the role that is associated to the token. |
 | If the creator leaves | Stops working | Keeps working |
 | Managed by | The creator | The Admins and Owners of the group |
-| Best for | Personal scripts and experiments | Pipelines, shared automation |
+| Best for | Sigrid's IDE integrations, Sigrid MCP, personal scripts and experiments | Pipelines, shared automation |
 
 Personal tokens stay available. They follow the access of their user: if the user's access changes, so does what the token can reach. Only the Admin role is portfolio-wide; all other roles are tied to system groups.
 
