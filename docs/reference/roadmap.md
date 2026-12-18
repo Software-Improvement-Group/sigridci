@@ -6,18 +6,11 @@ This page shows the high-level product roadmap for Sigrid. In practice, SIG deve
 [continuous delivery](https://en.wikipedia.org/wiki/Continuous_delivery). Please check the
 [release notes](release-notes.md) to keep track of the latest features and improvements.
 
-## Sigrid roadmap 2026
+## Sigrid roadmap 2027
 
 <a href="https://github.com/Software-Improvement-Group/sigridci/blob/main/resources/roadmap.png?raw=true">
     <img src="https://github.com/Software-Improvement-Group/sigridci/blob/main/resources/roadmap.png?raw=true" class="roadmapExport" />
 </a>
-
-**Legend:**
-
-- <span style="color: #c6ffc6;">⬤</span> Released
-- <span style="color: #ffefcd;">⬤</span> In Beta
-- <span style="color: #B5C4FF;">⬤</span> In Progress
-- <span style="color: #FFECF6;">⬤</span> Upcoming
 
 ## Contact and support
 
