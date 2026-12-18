@@ -5,6 +5,7 @@ SIG uses [continuous delivery](https://en.wikipedia.org/wiki/Continuous_delivery
 
 ### December 14, 2026
 
+- **Sigrid Axis:** The Guardrails quality gate can now run with the [Axis CLI](https://www.npmjs.com/package/@softwareimprovementgroup/axis-cli), which is now the recommended way. It is faster and more token efficient than the MCP tool, which remains available. See [run the quality gate with the Axis CLI](../axis/guardrails.md#run-the-quality-gate-with-the-axis-cli).
 - **Sigrid API:** The API has been extended for the recently-released system groups. You can now [manage system group permissions](../integrations/sigrid-api-documentation.md#managing-system-group-permissions) using the API.
 - **Sigrid API:** Not specifically related to system groups, but we have extended the API with [an end point to obtain your access rights for a system](../integrations/sigrid-api-documentation.md#retrieving-your-capabilities-on-a-system). 
 - **Integrations:** We now provide [migration scripts for migrating to system groups](https://github.com/Software-Improvement-Group/sigrid-integrations/tree/main/user-management). This migration is not a one-size-fits-all, so we intentionally released these migration scripts as open source, so that you can change them based on your specific needs.
