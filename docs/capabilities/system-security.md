@@ -140,7 +140,7 @@ An audit trail can be seen when clicking the *"Show Audit Trail"* button. In cas
 <img src="../images/system-security-audit-trail.png" width="400" />
 
    Marking a finding as *False positive* only affects that finding. If the same
-   rule keeps producing false positives in several systems, an Administrator can
+   rule keeps producing false positives in several systems, an Administrator or Portfolio-level Owner can
    exclude the rule for your whole portfolio instead. The rule's findings are then
    removed from all systems, including from Sigrid CI feedback. See
    [Rules management](portfolio-rules-management.md).

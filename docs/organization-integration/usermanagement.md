@@ -146,15 +146,16 @@ While Sigrid requires minimal administration to gather insights in your software
 ### Types of users
 Sigrid has two types of users:
 - **Normal users:** Can see the systems they have been granted a role on through a system group, and can do what that role allows. See [roles and access](system-groups-access.md) for the roles.
-- **Administrators:** Power users that can manage all users, user groups and system groups in the portfolio, have access to all systems, and can set portfolio-wide objectives that affect all systems.
+- **Administrators:** Power users that can manage all users, user groups and system groups in the portfolio, have access to all systems, and can manage portfolio-level settings, such as objectives and metadata. Portfolio-level Owners can manage these settings as well, see [roles and access](system-groups-access.md).
 
 **A user does not have a global role that determines portfolio permissions.** Access is defined by roles (Owner, Contributor or Viewer), which are granted on a specific system or [system group](system-groups.md), either directly to the user or through a [user group](#user-groups) the user is part of. A user without any role cannot see any systems. Administrator is the exception: this is a user type rather than a role, and it gives access to the entire portfolio.
 
 Often organizations require a degree of control to prevent improper disclosure of sensitive information between users and teams. Sigrid does this by giving normal users access only to the systems they have been granted a role on. Because administrators can see every system, finding and piece of source code in the portfolio, we recommend keeping the number of administrators small, and using the owner role of a [system group](system-groups.md) to delegate the management of a part of the portfolio.
 
-Tasks unique to administrators beyond user management include:
-- [Setting and using Sigrid Objectives](../capabilities/objectives.md)
-- [Adding business context to a system using metadata](metadata.md)
+Other tasks administrators can do, beyond user management, include:
+- [Setting and using Sigrid Objectives](../capabilities/objectives.md) (Portfolio-level Owners can set portfolio-level objectives too)
+- [Adding business context to a system using metadata](metadata.md) (Portfolio-level Owners can edit portfolio-level metadata too)
+- [Excluding security rules for the whole portfolio](../capabilities/portfolio-rules-management.md) (Portfolio-level Owners can too)
 - [Setting up system groups](system-groups.md) for the whole portfolio (owners can manage the system groups they own)
 
 ### Authorized Actions based on User Type

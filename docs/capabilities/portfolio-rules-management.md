@@ -3,7 +3,7 @@
 Rules management is in beta. The page may change as we add features, and we welcome your feedback.
 {: .attention }
 
-With rules management, an Administrator can turn off a noisy security rule for
+With rules management, an Administrator or Portfolio-level Owner can turn off a noisy security rule for
 your entire portfolio at once, and everyone can see which rules are currently
 excluded, by whom, and why.
 
@@ -17,7 +17,7 @@ In a large portfolio, that means every team has to spot the same noisy rule and
 exclude it separately in its own scope file.
 
 Portfolio-level rule exclusion lets you make that decision once, centrally.
-When an Administrator excludes a rule, Sigrid stops reporting findings for that
+When an Administrator or Portfolio-level Owner excludes a rule, Sigrid stops reporting findings for that
 rule in every system in your portfolio, including in Sigrid CI feedback.
 
 ### When to use this
@@ -41,9 +41,10 @@ Reliability, excluding its rule removes it there too.
 
 ## Who can exclude rules
 
-Because excluding a rule affects every system in your portfolio, only users with
-the **Administrator** [user type](../organization-integration/usermanagement.md)
-can exclude or re-activate a rule.
+Because excluding a rule affects every system in your portfolio, only Administrators and
+[Portfolio-level Owners](../organization-integration/system-groups-access.md)
+(Owners of the top-level system group) can exclude or re-activate a rule. Owners
+of other system groups cannot.
 
 <img src="../images/rule-exclusion-admin.png" width="900" />
 
@@ -51,11 +52,14 @@ can exclude or re-activate a rule.
 | Action | Administrator | Owner | Contributor | Viewer |
 |---|---|---|---|---|
 | See the *Exclude this rule across the portfolio* action on a finding | ✓ | ✓ | ✓ | – |
-| Exclude a rule across the portfolio | ✓ | – | – | – |
+| Exclude a rule across the portfolio | ✓ | ✓ (Portfolio-level Owner) | – | – |
 | View the list of excluded rules | ✓ | ✓ | ✓ | ✓ |
-| Re-activate an excluded rule | ✓ | – | – | – |
+| Re-activate an excluded rule | ✓ | ✓ (Portfolio-level Owner) | – | – |
 
-If you are not an Administrator and you select *Exclude this rule across the
+For these two actions, Owner means the Portfolio-level Owner. Owners of subgroups
+can see the action on a finding, but cannot exclude a rule.
+
+If you are not an Administrator or Portfolio-level Owner and you select *Exclude this rule across the
 portfolio*, Sigrid shows a
 message that asks you to contact an Administrator in your organization. Nothing
 changes in your portfolio.
@@ -63,7 +67,7 @@ changes in your portfolio.
 <img src="../images/rule-exclusion-non-admin.png" width="900" />
 
 If a rule keeps cluttering your findings or your Sigrid CI feedback, share the
-rule ID and the reason it should be excluded with your Administrator. You can
+rule ID and the reason it should be excluded with your Administrator or Portfolio-level Owner. You can
 find the rule ID on the finding details page.
 
 ## Finding the rule behind your findings
@@ -81,13 +85,13 @@ finding:
 2. Select the finding to open **Finding details**.
 3. In the panel on the right, look for **Rule ID**. This is the rule that
    produced the finding.
-4. To share the rule ID, for example with your Administrator, select
+4. To share the rule ID, for example with your Administrator or Portfolio-level Owner, select
    **Copy the Rule ID**.
 
 <img src="../images/rule-exclusion-finding-details.png" width="800" />
 
 Below the rule ID, the **Rule actions** section shows whether the rule is
-**Active** or excluded, and lets an Administrator exclude it. See
+**Active** or excluded, and lets an Administrator or Portfolio-level Owner exclude it. See
 [Excluding a rule](#excluding-a-rule).
 
 ## Excluding a rule
@@ -170,9 +174,9 @@ The **Excluded rules** tab shows one row per excluded rule:
 | Column | Description |
 |---|---|
 | Rule ID | The ID of the excluded rule. Select the column header to sort the list. |
-| Excluded by | The Administrator who excluded the rule, and the date. |
-| Remark | The reason the Administrator gave when excluding the rule. |
-| Actions | Lets an Administrator [re-activate](#re-activating-a-rule) the rule. |
+| Excluded by | The user who excluded the rule, and the date. |
+| Remark | The reason given when excluding the rule. |
+| Actions | Lets an Administrator or Portfolio-level Owner [re-activate](#re-activating-a-rule) the rule. |
 
 To find a specific excluded rule, type (part of) its rule ID in **Search rule ID**.
 
@@ -186,7 +190,7 @@ earlier exclusions.
 ## Re-activating a rule
 
 If an exclusion turns out to be a mistake, or the rule becomes relevant again,
-an Administrator can re-activate it.
+an Administrator or Portfolio-level Owner can re-activate it.
 
 1. Go to **Portfolio Settings** → **Rules Management**.
 2. Find the rule in the **Excluded rules** list, and select **Re-activate** in
