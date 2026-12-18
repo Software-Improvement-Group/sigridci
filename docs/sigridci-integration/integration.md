@@ -9,7 +9,7 @@ This guide explains how to integrate Sigrid into your continuous integration pip
 ## Prerequisites
 
 - You have a [Sigrid](https://sigrid-says.com) user account. 
-- You have created an [authentication token for using Sigrid CI](../organization-integration/authentication-tokens.md).
+- You have created an [authentication token for using Sigrid CI](../organization-integration/authentication-tokens.md). For pipelines, consider a [group-level token](../organization-integration/authentication-tokens.md#group-level-tokens), so the pipeline keeps working independent of the person who set it up.
 - [Python 3.9 or higher](https://www.python.org) needs to be available in the CI environment. The client scripts for Sigrid CI are based on Python.
 - The examples assume [Git](https://git-scm.com) is available in the CI environment.
 
