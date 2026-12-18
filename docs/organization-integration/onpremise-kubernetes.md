@@ -410,7 +410,7 @@ inbound-api:
 
 ### (E.3) Create the Secrets for Communication Between Sigrid APIs
 
-Sigrid APIs call each other with two secrets. Create both in the Sigrid namespace before you install or upgrade, either with `kubectl` or by syncing them from your secret manager with an external secret operator. Each has one key, `secret`, holding a random value:
+Sigrid APIs make authenticated calls among themselves. 2 new types of calls are introduced, for which new inter-API call secrets need to be created. Create both in the Sigrid namespace before you install or upgrade, either with `kubectl` or by syncing them from your secret manager with an external secret operator. Each has one key, `secret`, holding a random value:
 - `authapi-calling-sigridapi`: used by auth-api and sigrid-api.
 - `mcp-calling-sigridapi`: used by the MCP server and sigrid-api. It is required even if MCP is disabled.
 
