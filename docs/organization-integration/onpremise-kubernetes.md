@@ -419,7 +419,7 @@ kubectl create secret generic authapi-calling-sigridapi -n sigrid --from-literal
 kubectl create secret generic mcp-calling-sigridapi -n sigrid --from-literal=secret="$(openssl rand -hex 32)"
 ```
 
-Then turn off chart creation for both:
+Then turn off secret creation by the helm chart itself for both:
 
 {% raw %}
 ```yaml

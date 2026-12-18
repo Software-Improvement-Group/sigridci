@@ -92,7 +92,7 @@ When an OIDC compatible Identity Provider is available:
 1. Create a 2048-bit RSA keypair: `openssl genpkey -out uwt_signing_key.pem -algorithm RSA -pkeyopt rsa_keygen_bits:2048`
 2. Create a secret for system-onboarding
 3. Store the confidential credentials securely in Kubernetes.
-4. Create the calling secrets `authapi-calling-sigridapi` and `mcp-calling-sigridapi`, and set `create: false` for both. See [(E.3)](onpremise-kubernetes.md#e3-create-the-secrets-for-communication-between-sigrid-apis).
+4. Create the inter-API-call secrets `authapi-calling-sigridapi` and `mcp-calling-sigridapi`, and set `create: false` for both. See [(E.3)](onpremise-kubernetes.md#e3-create-the-secrets-for-communication-between-sigrid-apis).
 
 ### (F) Prepare access to an S3-compatible object store 
 
