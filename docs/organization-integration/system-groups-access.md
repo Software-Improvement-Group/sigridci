@@ -18,13 +18,13 @@ Access is assigned in **Portfolio settings > Structure and access**, not in [Use
 | **Role** | **Level** | **Description** |
 | --- | --- | --- |
 | **Admin** | Formally not a group role, but an elevated user level. Always applies on Portfolio level. | Can do everything: all user management, portfolio-level settings and all system group actions. Admin applies to the entire portfolio, and can only be assigned to individual users, not user groups. |
-| **Owner** | System group | Manages membership and settings of their group and the groups below it. Does not have portfolio-level admin capabilities. This role is similar to the former Maintainer role. |
+| **Owner** | System group | Manages membership and settings of their group and the groups below it. Does not have portfolio-level admin capabilities, except for a few portfolio-level settings that Portfolio-level Owners (Owners of the top-level group) can manage, see the table below. This role is similar to the former Maintainer role. |
 | **Contributor** | System group | Works with Sigrid in the standard way, including editing findings. Formerly called *User*. |
 | **Viewer** | System group | Read-only. Can see everything a Contributor can see (no information is hidden), but cannot make changes such as editing findings. |
 
 ## Authorized actions by role
 
-Owner rights apply within the group the Owner owns (and below it). Admin rights apply to the whole portfolio. Admins always have access to all systems in the portfolio, regardless of system groups, and do not need a role on any group.
+Owner rights apply within the group the Owner owns (and below it). Admin rights apply to the whole portfolio. A few portfolio-level actions are also available to Portfolio-level Owners, see (2). Admins always have access to all systems in the portfolio, regardless of system groups, and do not need a role on any group.
 
 | **Action** | **Admin** | **Owner** | **Contributor** | **Viewer** |
 | --- | --- | --- | --- | --- |
@@ -44,11 +44,14 @@ Owner rights apply within the group the Owner owns (and below it). Admin rights 
 | View Source Code | ✅✅ | ✅ | ✅ | ✅ |
 | **Meta-data** |   |   |   |  |
 | View metadata | ✅✅ | ✅ | ✅ | ✅ |
-| Configure metadata | ✅✅ | ✅ |  |  |
+| Configure system metadata | ✅✅ | ✅ |  |  |
+| Configure portfolio-level metadata | ✅✅ | ✅ (2) |  |  |
 | **Objectives** |   |   |   |  |
 | View objectives | ✅✅ | ✅ | ✅ | ✅ |
 | Configure system-level objectives | ✅✅ | ✅ |   |  |
-| Configure portfolio-level objectives | ✅✅ |   |   |  |
+| Configure portfolio-level objectives | ✅✅ | ✅ (2) |   |  |
+| **Security Rules** |   |   |   |  |
+| Exclude/re-activate security rules across the portfolio | ✅✅ | ✅ (2) |   |  |
 | **User Management** |   |   |   |  |
 | View Users | ✅✅ | ✅ | ✅ | ✅ |
 | Create/Delete User accounts | ✅✅ |  |   |  |
@@ -67,7 +70,8 @@ Owner rights apply within the group the Owner owns (and below it). Admin rights 
 ✅ **Limited Scope:** User is only able to perform this action on systems that are explicitly accessible to the user  
 ✅✅ **Global Scope**: User is able to perform this action across any system in the portfolio  
 (1) Only for Groups the user is Owner of, or groups nested inside the group that the user is Owner of  
-\* Group-level tokens are available from 2 January 2027
+(2) Only for Portfolio-level Owners (Owners of the top-level group), not for Owners of subgroups  
+\* Group-level tokens are available from 2 January 2027. A group-level token has a role, which works like a user's role: it applies to the group the token was created for and everything below it, and never beyond. See [authentication tokens](authentication-tokens.md#group-level-tokens).
 
 ## Inheritance of access
 
