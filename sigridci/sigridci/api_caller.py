@@ -17,7 +17,7 @@ import sys
 import time
 import urllib.error
 
-from .upload_log import UploadLog
+from .upload_log import UploadLog, maskUrl
 
 
 class ApiCaller:
@@ -50,23 +50,24 @@ class ApiCaller:
         sys.exit(1)
 
     def handleError(self, e: urllib.error.HTTPError) -> None:
+        url = maskUrl(e.url)
         if e.code == 401:
-            UploadLog.log(f"You are not authenticated to {self.service} (HTTP status {e.code} for {e.url})")
+            UploadLog.log(f"You are not authenticated to {self.service} (HTTP status {e.code} for {url})")
             self.printResponse(e)
             sys.exit(1)
         elif e.code == 403:
-            UploadLog.log(f"You are not authorized to access {self.service} (HTTP status {e.code} for {e.url})")
+            UploadLog.log(f"You are not authorized to access {self.service} (HTTP status {e.code} for {url})")
             self.printResponse(e)
             sys.exit(1)
         elif e.code == 410:
             if e.reason:
-                UploadLog.log(f"{e.reason} (HTTP status {e.code} for {e.url})")
+                UploadLog.log(f"{e.reason} (HTTP status {e.code} for {url})")
             else:
-                UploadLog.log(f"The system no longer exists (HTTP status {e.code} for {e.url})")
+                UploadLog.log(f"The system no longer exists (HTTP status {e.code} for {url})")
             sys.exit(1)
         elif e.code in (500, 502):
             body = e.read()
-            UploadLog.log(f"Sigrid was unable to handle your request (HTTP status {e.code} for {e.url}):\n{body!r}")
+            UploadLog.log(f"Sigrid was unable to handle your request (HTTP status {e.code} for {url}):\n{body!r}")
             sys.exit(1)
         else:
             UploadLog.log(str(e))

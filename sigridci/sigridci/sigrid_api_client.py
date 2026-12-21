@@ -22,7 +22,7 @@ from tempfile import TemporaryDirectory
 from .api_caller import ApiCaller
 from .publish_options import PublishOptions, RunMode
 from .system_upload_packer import SystemUploadPacker
-from .upload_log import UploadLog
+from .upload_log import UploadLog, maskUrl
 
 
 class SigridApiClient:
@@ -96,10 +96,11 @@ class SigridApiClient:
             analysisId = uploadLocation["ciRunId"]
             UploadLog.log(f"Sigrid CI analysis ID: {analysisId}")
 
+            maskedUploadUrl = maskUrl(uploadUrl)
             if self.options.runMode == RunMode.FEEDBACK_ONLY:
-                UploadLog.log(f"Submitting upload to {uploadUrl}")
+                UploadLog.log(f"Submitting upload to {maskedUploadUrl}")
             else:
-                UploadLog.log(f"Publishing upload to {uploadUrl}")
+                UploadLog.log(f"Publishing upload to {maskedUploadUrl}")
 
             self.uploadBinaryFile(uploadUrl, upload)
 
