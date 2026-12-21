@@ -24,7 +24,7 @@ class MaskUrlTest(TestCase):
 
         self.assertEqual(
             maskUrl(url),
-            "https://sig-sigrid-ci-upload.s3.eu-central-1.amazonaws.com/SIGRID_CI_SRC_4cecd54d?<masked>"
+            "https://my-s3-bucket.amazonaws.com/SIGRID_CI_SRC_abc123?<masked>"
         )
 
     def testUrlWithoutQueryStringIsUnchanged(self):
