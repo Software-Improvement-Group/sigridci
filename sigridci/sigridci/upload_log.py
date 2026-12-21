@@ -17,7 +17,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 
 def maskUrl(url: str) -> str:
-    """Hides the query string, which can contain credentials such as presigned URL signatures and security tokens."""
+    """Hides the query string, which can contain credentials such as presigned URL signatures and security tokens. Also any fragment (#...) at the end of the url is omitted."""
     parts = urlsplit(url)
     if not parts.query:
         return url
