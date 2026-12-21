@@ -20,7 +20,7 @@ from sigridci.sigridci.upload_log import maskUrl
 class MaskUrlTest(TestCase):
 
     def testMasksQueryStringOfPresignedUrl(self):
-        url = "https://sig-sigrid-ci-upload.s3.eu-central-1.amazonaws.com/SIGRID_CI_SRC_4cecd54d?X-Amz-Security-Token=IQoJb3JpZ2luX2VjEAIaDGV1LWNlbnRyYWwtMSJGME&X-Amz-Signature=abc"
+        url = "https://my-s3-bucket.amazonaws.com/SIGRID_CI_SRC_abc123?X-Amz-Security-Token=abc123&X-Amz-Signature=abc"
 
         self.assertEqual(
             maskUrl(url),
