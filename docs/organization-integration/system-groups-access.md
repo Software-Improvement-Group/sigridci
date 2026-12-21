@@ -71,7 +71,7 @@ Owner rights apply within the group the Owner owns (and below it). Admin rights 
 ✅✅ **Global Scope**: User is able to perform this action across any system in the portfolio  
 (1) Only for Groups the user is Owner of, or groups nested inside the group that the user is Owner of  
 (2) Only for Portfolio-level Owners (Owners of the top-level group), not for Owners of subgroups  
-\* Group-level tokens are available from 2 January 2027. A group-level token has a role, which works like a user's role: it applies to the group the token was created for and everything below it, and never beyond. See [authentication tokens](authentication-tokens.md#group-level-tokens).
+\* Group-level tokens are available from 2 January 2027. A group-level token has a role, which works like a user's role: it applies to the group (or system) the token was created for and everything below it, and never beyond. See [authentication tokens](authentication-tokens.md#group-level-tokens).
 
 ## Inheritance of access
 
