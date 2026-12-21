@@ -1,12 +1,12 @@
 # Authentication tokens
 
-Using Sigrid CI or the Sigrid API requires an *authentication token*. Sigrid has two types of tokens: **personal tokens**, which belong to a user, and **group-level tokens**, which belong to a [system group](system-groups.md). This page explains how to create and manage both, and how to choose between them.
+Using Sigrid CI or the Sigrid API requires an *authentication token*. Sigrid has two types of tokens: **personal tokens**, which belong to a user, and **group-level tokens**, which belong to a [system group](system-groups.md) or to a single system. This page explains how to create and manage both, and how to choose between them.
 
 ## Personal tokens versus group-level tokens
 
 |  | **Personal token** | **Group-level token** |
 | --- | --- | --- |
-| Belongs to | The user who created it | A system group |
+| Belongs to | The user who created it | A system group, or a single system |
 | Access | The access of that user, as configured through their roles in system groups | The group it was created for. Tokens have associated roles, so the exact permissions depend on the role that is associated to the token. |
 | If the creator leaves | Stops working | Keeps working |
 | Managed by | The creator | The Admins and Owners of the group |
@@ -51,7 +51,7 @@ After you have created the token it will be shown in the user settings page, tog
 
 ## Group-level tokens
 
-**Upcoming:** group-level tokens will be available from **2 January 2027**. A group-level token is an authentication token that belongs to a [system group](system-groups.md) instead of to a person. Use it for automation that should keep working regardless of who set it up: Sigrid CI in your pipelines and your own scripts using the Sigrid API. *The documentation in this section is preliminary, intended for facilitating preparation prior to release of this feature, and may change before release.*
+**Upcoming:** group-level tokens will be available from **2 January 2027**. A group-level token is an authentication token that belongs to a [system group](system-groups.md), or to a single system, instead of to a person. Use it for automation that should keep working regardless of who set it up: Sigrid CI in your pipelines and your own scripts using the Sigrid API. *The documentation in this section is preliminary, intended for facilitating preparation prior to release of this feature, and may change before release.*
 {: .attention }
 
 ### Who can create group-level tokens
@@ -60,7 +60,7 @@ Admins and Owners of the group. Contributors and Viewers cannot.
 
 ### Create a group-level token
 
-1. Go to **Portfolio settings > Structure and access** and open the system group you want to create a token for.
+1. Go to **Portfolio settings > Structure and access** and open the system group, or the system, you want to create a token for. Tokens on a system work exactly the same as tokens on a group.
 2. Expand the [Access tokens] section and choose [Grant access].
 3. Enter a name that describes what the token is used for.
 4. Choose an expiry date. You can clear the date to create a token that never expires.
@@ -72,7 +72,7 @@ Sigrid shows the created token **once**. Copy it and store it securely, for exam
 
 ### What a group-level token can access
 
-The token can access the group it was created for, including all groups and systems below it. Group-level tokens have an associated role, so the exact permissions depend on the role that was configured for the group-level token. The system group and role associated with a group-level token are determined when the token is created and cannot be changed. Consequently, the system group and role stay the same during its entire lifetime. The actual systems and subgroups the token gives access to is dynamic. For instance, if after a token is created, a system is moved into the group associated with this token, the token gives access to that system. A token created on the **portfolio** has access to the entire portfolio. Treat these tokens with extra care, and prefer a token on the smallest group that fits the purpose.
+The token can access the group it was created for, including all groups and systems below it. A token created on a single system can only access that system. Group-level tokens have an associated role, so the exact permissions depend on the role that was configured for the group-level token. The system group and role associated with a group-level token are determined when the token is created and cannot be changed. Consequently, the system group and role stay the same during its entire lifetime. The actual systems and subgroups the token gives access to is dynamic. For instance, if after a token is created, a system is moved into the group associated with this token, the token gives access to that system. A token created on the **portfolio** has access to the entire portfolio. Treat these tokens with extra care, and prefer a token on the smallest group that fits the purpose.
 
 ### Using a group-level token
 

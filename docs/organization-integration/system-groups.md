@@ -12,7 +12,7 @@ The hierarchy that system groups provide is also the foundation for further capa
 
 - **Group-based access:** When a system is added to a group, everyone with access to that group automatically gets access to the system. This enables easier and more consistent access management, at lower effort.
 - **Nested structure.** Groups can contain other groups, so you can group systems at several levels (for example the systems of a division, a department and a team). Access cascades down the hierarchy.
-- **Group-level tokens.** Tokens can be attached to a group instead of a person, so your automations keep working without a dependency on personal tokens. Available from 2 January 2027. See [group-level tokens](authentication-tokens.md#group-level-tokens).
+- **Group-level tokens.** Tokens can be attached to a group (or a single system) instead of a person, so your automations keep working without a dependency on personal tokens. Available from 2 January 2027. See [group-level tokens](authentication-tokens.md#group-level-tokens).
 
 If you are already using Sigrid, see [migrating to system groups](system-groups-migration.md) to learn what changes for your existing users and roles.
 
