@@ -15,6 +15,42 @@ For a complete overview of all Sigrid changes, refer to the [general release not
 
 The Helm chart is published under the name `sigrid-stack`.
 
+### Release 1.0.20261224
+
+**Action required:** This release upgrades the Redis-HA Helm chart that is bundled in `sigrid-stack`. The upgrade has two caveats: the Redis HAProxy Deployment has to be recreated, and the format of Redis' storage on disk changes, which means the upgrade cannot easily be reverted. Read the details below before you update.
+
+<details markdown="1">
+<summary>Details</summary>
+
+**Caveat 1: The Redis HAProxy Deployment must be recreated.** The labels of the HAProxy Deployment changed, and the label selector of a Deployment is immutable. Without extra steps, `helm upgrade` fails on this Deployment. To prevent downtime, remove the Deployment without cascading, so its ReplicaSet and pods keep running and keep serving Redis traffic during the update:
+
+1. Before the update, delete the Redis HAProxy Deployment without deleting its ReplicaSet and pods:
+```
+kubectl delete deployment <release-name>-redis-ha-haproxy -n sigrid --cascade=orphan
+```
+2. Update the Sigrid Helm chart. This creates the new HAProxy Deployment with the new labels, which starts its own pods.
+3. Once the new HAProxy pods are ready, remove the old ReplicaSet, which also removes the old pods:
+```
+kubectl get replicaset -n sigrid
+kubectl delete replicaset <old-redis-ha-haproxy-replicaset> -n sigrid
+```
+
+The old ReplicaSet is the one that is no longer owned by a Deployment. Use `kubectl get replicaset -n sigrid -o wide` to verify which ReplicaSet belongs to the old pods before deleting it.
+
+**Caveat 2: The format of Redis' storage on disk has changed.** After the upgrade, Redis writes its data in an updated on-disk format. The older Redis version cannot read this format, so **the upgrade cannot easily be reverted**. A rollback may require restoring a backup of the Redis persistent volumes, so create a backup before you update.
+
+If Redis does not become healthy after the update, the easiest way to stabilize the Sigrid deployment is to remove the `redis-ha-server` StatefulSet and its persistent volume claims, and let the Helm chart recreate them:
+```
+kubectl delete statefulset <release-name>-redis-ha-server -n sigrid
+kubectl delete pvc -n sigrid -l app=redis-ha
+helm upgrade <release-name> <chart> -n sigrid -f <values-file>
+```
+
+Removing the persistent volume claims deletes the Redis data. This means the session state of users who are currently logged in is lost, so these users need to log in again. No other Sigrid data is stored in Redis.
+
+**Actions:** Delete the Redis HAProxy Deployment with `--cascade=orphan`, create a backup of the Redis persistent volumes, then update the Sigrid Helm chart, Sigrid deployment images, and Sigrid-Multi-Analyzer image. Afterwards, remove the old HAProxy ReplicaSet.
+</details>
+
 ### Release 1.0.20261217
 
 **Action required:** This release adds two secrets that Sigrid APIs use to call each other: `authapi-calling-sigridapi` and `mcp-calling-sigridapi`. Create both before you update, and set `create: false` for both. See [(E.3) Create the Secrets for Communication Between Sigrid APIs](onpremise-kubernetes.md#e3-create-the-secrets-for-communication-between-sigrid-apis).
