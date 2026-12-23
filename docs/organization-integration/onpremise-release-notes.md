@@ -17,9 +17,8 @@ The Helm chart is published under the name `sigrid-stack`.
 
 ### Release 1.0.20261224
 
-**Action required:** This release upgrades the Redis-HA Helm chart in `sigrid-stack`. Its labels changed, so a normal `helm upgrade` fails on the Redis HAProxy Deployment. Redis' on-disk format also changes, so an older Redis version cannot read the data. Read the details below before you update.
+**Action required:** This release upgrades the Redis-HA Helm chart in `sigrid-stack`. Its labels changed, so a normal `helm upgrade` fails on the Redis HAProxy Deployment. Read the details below before you update.
 
-**Impact:** After the upgrade, all users are logged out once and must log in again. Rate-limit counters in Redis are reset, which has no lasting effect.
 
 <details markdown="1">
 <summary>Details</summary>
