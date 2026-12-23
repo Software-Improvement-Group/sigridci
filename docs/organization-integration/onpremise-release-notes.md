@@ -17,12 +17,14 @@ The Helm chart is published under the name `sigrid-stack`.
 
 ### Release 1.0.20261224
 
-**Action required:** This release upgrades the Redis-HA Helm chart that is bundled in `sigrid-stack`. The upgrade has two caveats: the Redis HAProxy Deployment has to be recreated, and the format of Redis' storage on disk changes, which means the upgrade cannot easily be reverted. Read the details below before you update.
+**Action required:** This release upgrades the Redis-HA Helm chart in `sigrid-stack`. Its labels changed, so a normal `helm upgrade` fails on the Redis HAProxy Deployment. Redis' on-disk format also changes, so an older Redis version cannot read the data. Read the details below before you update.
+
+**Impact:** After the upgrade, all users are logged out once and must log in again. Rate-limit counters in Redis are reset, which has no lasting effect.
 
 <details markdown="1">
 <summary>Details</summary>
 
-**Caveat 1: The Redis HAProxy Deployment must be recreated.** The labels of the HAProxy Deployment changed, and the label selector of a Deployment is immutable. Without extra steps, `helm upgrade` fails on this Deployment. To prevent downtime, remove the Deployment without cascading, so its ReplicaSet and pods keep running and keep serving Redis traffic during the update:
+**Required step: Recreate the Redis HAProxy Deployment.** The labels of the HAProxy Deployment changed, and the label selector of a Deployment is immutable. Without extra steps, `helm upgrade` fails on this Deployment. To prevent downtime, remove the Deployment without cascading, so its ReplicaSet and pods keep running and keep serving Redis traffic during the update:
 
 1. Before the update, delete the Redis HAProxy Deployment without deleting its ReplicaSet and pods:
 ```
@@ -48,7 +50,7 @@ helm upgrade <release-name> <chart> -n sigrid -f <values-file>
 
 Removing the persistent volume claims deletes the Redis data. This means the session state of users who are currently logged in is lost, so these users need to log in again. No other Sigrid data is stored in Redis.
 
-**Actions:** Delete the Redis HAProxy Deployment with `--cascade=orphan`, create a backup of the Redis persistent volumes, then update the Sigrid Helm chart, Sigrid deployment images, and Sigrid-Multi-Analyzer image. Afterwards, remove the old HAProxy ReplicaSet.
+**Actions:** Delete the Redis HAProxy Deployment with `--cascade=orphan`, then update the Sigrid Helm chart, Sigrid deployment images, and Sigrid-Multi-Analyzer image. Afterwards, remove the old HAProxy ReplicaSet.
 </details>
 
 ### Release 1.0.20261217
