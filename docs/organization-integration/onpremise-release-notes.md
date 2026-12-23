@@ -39,8 +39,6 @@ kubectl delete replicaset <old-redis-ha-haproxy-replicaset> -n sigrid
 
 The old ReplicaSet is the one that is no longer owned by a Deployment. Use `kubectl get replicaset -n sigrid -o wide` to verify which ReplicaSet belongs to the old pods before deleting it.
 
-**Caveat 2: The format of Redis' storage on disk has changed.** After the upgrade, Redis writes its data in an updated on-disk format. The older Redis version cannot read this format, so **the upgrade cannot easily be reverted**. A rollback may require restoring a backup of the Redis persistent volumes, so create a backup before you update.
-
 If Redis does not become healthy after the update, the easiest way to stabilize the Sigrid deployment is to remove the `redis-ha-server` StatefulSet and its persistent volume claims, and let the Helm chart recreate them:
 ```
 kubectl delete statefulset <release-name>-redis-ha-server -n sigrid
